@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Button from "@/components/atoms/Button/Button";
+import StartProjectButton from "@/components/atoms/Start-Project-Button/Start-Project-Button";
 import PageHero from "@/components/atoms/Page-Hero/Page-Hero";
 import Statement from "@/components/atoms/Statement/Statement";
 import CtaBand from "@/components/molecules/Cta-Band/Cta-Band";
@@ -26,9 +26,8 @@ export default function ServicesPage() {
           <PageHero title="Have a project" mark="?" />
           <SpecRow specs={servicesPage.specs} label="Rates" />
           <Statement>{servicesPage.statement}</Statement>
-          {/* TODO(step 9): opens the Start a project modal. */}
           <IntroAction>
-            <Button href="/contact">Start a project</Button>
+            <StartProjectButton />
           </IntroAction>
         </>
       }

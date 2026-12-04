@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { barlowCondensed, interTight, jetbrainsMono } from "./fonts";
 import SkipLink from "@/components/atoms/Skip-Link/Skip-Link";
 import SiteFooter from "@/components/organisms/Site-Footer/Site-Footer";
+import StartProject from "@/components/organisms/Start-Project/Start-Project";
 import SiteHeader from "@/components/organisms/Site-Header/Site-Header";
 import "../styles/main.scss";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <StartProject />
       </body>
     </html>
   );

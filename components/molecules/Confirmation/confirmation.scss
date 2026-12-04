@@ -1,0 +1,58 @@
+@use "abstracts" as *;
+
+// Confirmation: text, a mono summary list and two buttons (full width on phones).
+.jstn-confirmation {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: var(--text-confirmation);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border-bottom: var(--hairline) solid var(--color-line);
+    @include label(13px);
+    letter-spacing: 0.06em;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px 0;
+    border-top: var(--hairline) solid var(--color-line);
+  }
+
+  &__key {
+    color: var(--color-muted);
+  }
+
+  &__value {
+    margin: 0;
+    text-align: right;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @include mq(sm) {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+}

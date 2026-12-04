@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Button from "@/components/atoms/Button/Button";
+import StartProjectButton from "@/components/atoms/Start-Project-Button/Start-Project-Button";
 import PageHero from "@/components/atoms/Page-Hero/Page-Hero";
 import { PackageCardGrid } from "@/components/atoms/Package-Card/Package-Card";
 import { StatList } from "@/components/atoms/Stat/Stat";
@@ -42,8 +43,7 @@ export default function HomePage() {
         <div className="jstn-home__cta">
           <p className="jstn-home__cta-text">{homePage.cta}</p>
           <div className="jstn-home__actions">
-            {/* TODO(step 9): opens the Start a project modal. */}
-            <Button href="/contact">Start a project</Button>
+            <StartProjectButton />
             <Button href="#services" variant="outline">
               See the packages
             </Button>

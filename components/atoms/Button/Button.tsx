@@ -10,8 +10,14 @@ type Common = {
   arrow?: boolean;
   className?: string;
 };
-type AsLink = Common & { href: string; type?: never; onClick?: never };
-type AsButton = Common & { href?: never; type?: "button" | "submit"; onClick?: () => void };
+type AsLink = Common & {
+  href: string;
+  type?: never;
+  onClick?: never;
+  /** For a link that also runs script (Start a project opens a modal, falling back to the href). */
+  onClickLink?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+};
+type AsButton = Common & { href?: never; type?: "button" | "submit"; onClick?: () => void; onClickLink?: never };
 
 export default function Button(props: AsLink | AsButton) {
   const { children, variant = "primary", block, size, className } = props;
@@ -35,7 +41,7 @@ export default function Button(props: AsLink | AsButton) {
 
   if (props.href !== undefined) {
     return (
-      <Link className={classes} href={props.href}>
+      <Link className={classes} href={props.href} onClick={props.onClickLink}>
         {inner}
       </Link>
     );

@@ -47,14 +47,30 @@
     }
   }
 
+  &--wide {
+    grid-column: 1 / -1;
+  }
+
   &--textarea &__control {
     resize: vertical;
     line-height: 1.4;
   }
 
+  // Error line: a small square and the message, in the error color (never the accent on black).
   &__error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin: 0;
     color: var(--color-error);
-    @include label;
+    font-size: var(--text-error);
+
+    &::before {
+      content: "";
+      flex: 0 0 6px;
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+    }
   }
 }

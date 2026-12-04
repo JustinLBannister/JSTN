@@ -1,0 +1,63 @@
+@use "abstracts" as *;
+
+// Start-Project: the brief form inside the Modal. One column on phones, two from sm.
+.jstn-start-project {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin: 0;
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__wide,
+  &__error,
+  &__submit {
+    grid-column: 1 / -1;
+  }
+
+  &__terms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    grid-column: 1 / -1;
+    padding-top: 16px;
+    border-top: var(--hairline) solid var(--color-line);
+  }
+
+  // Same error line as Field.
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--color-error);
+    font-size: var(--text-error);
+
+    &::before {
+      content: "";
+      flex: 0 0 6px;
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+    }
+  }
+
+  &__submit {
+    display: flex;
+    flex-direction: column;
+
+    @include mq(sm) {
+      flex-direction: row;
+    }
+  }
+}

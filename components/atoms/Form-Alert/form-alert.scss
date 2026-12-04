@@ -1,0 +1,22 @@
+@use "abstracts" as *;
+
+// Form-Alert: error-colored frame with a square stop and one line of text.
+.jstn-form-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: var(--hairline) solid var(--color-error);
+  font-size: var(--text-body);
+
+  &__stop {
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    background: var(--color-error);
+  }
+
+  &__text {
+    margin: 0;
+  }
+}

@@ -1,0 +1,32 @@
+@use "abstracts" as *;
+
+// Price-Row: sits in the form grid beside a Field, so it shares the Field's label line and 52px height.
+.jstn-price-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__label {
+    margin: 0;
+    @include label;
+  }
+
+  &__box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    margin: 0;
+    padding: 0 16px;
+    border: var(--hairline) solid var(--color-line);
+    font-size: var(--text-body-lg);
+  }
+
+  &__key {
+    color: var(--color-muted);
+  }
+
+  &__amount {
+    font-weight: var(--weight-medium);
+  }
+}

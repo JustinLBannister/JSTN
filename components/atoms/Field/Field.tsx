@@ -10,12 +10,14 @@ type FieldProps = {
   rows?: number;
   placeholder?: string;
   autoComplete?: string;
-  /** Error message; marks the field invalid (step 9 validation). */
+  /** Error message; marks the field invalid. */
   error?: string;
+  /** Span both columns of a two-column form. */
+  wide?: boolean;
 };
 
 // A labelled input or textarea with a Required / Optional flag.
-export default function Field({ id, label, required, type = "text", multiline, rows = 5, placeholder, autoComplete, error }: FieldProps) {
+export default function Field({ id, label, required, type = "text", multiline, rows = 5, placeholder, autoComplete, error, wide }: FieldProps) {
   const errorId = `${id}-error`;
   const shared = {
     id,
@@ -28,7 +30,7 @@ export default function Field({ id, label, required, type = "text", multiline, r
     "aria-describedby": error ? errorId : undefined,
   };
   return (
-    <div className={["jstn-field", multiline && "jstn-field--textarea", error && "jstn-field--invalid"].filter(Boolean).join(" ")}>
+    <div className={["jstn-field", multiline && "jstn-field--textarea", error && "jstn-field--invalid", wide && "jstn-field--wide"].filter(Boolean).join(" ")}>
       <div className="jstn-field__head">
         <label className="jstn-field__label" htmlFor={id}>
           {label}

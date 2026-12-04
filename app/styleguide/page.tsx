@@ -19,6 +19,8 @@ import { offers, packages, servicesPage } from "@/lib/content/services";
 import Gallery from "@/components/molecules/Gallery/Gallery";
 import PreviewPanel from "@/components/molecules/Preview-Panel/Preview-Panel";
 import StepStrip from "@/components/molecules/Step-Strip/Step-Strip";
+import Confirmation from "@/components/molecules/Confirmation/Confirmation";
+import StartProjectButton from "@/components/atoms/Start-Project-Button/Start-Project-Button";
 import "./styleguide.scss";
 
 export const metadata: Metadata = {
@@ -136,6 +138,18 @@ export default function Styleguide() {
 
       <Section index="05" title="Gallery" note="--cols-4" gap="lg">
         <Gallery name="Discover Cox App" layout="tall" shots={[{ label: "App home" }, { label: "Products" }, { label: "Contour TV" }, { label: "Contour TV · two" }]} />
+      </Section>
+
+      <Section index="06" title="Start a project · Confirmation" note="Shown after a successful send" gap="lg">
+        <StartProjectButton>Open the modal</StartProjectButton>
+        <Confirmation
+          text="I’ll read your brief and get back to you within 24 hours. A copy is on its way to your inbox."
+          rows={[
+            { key: "Project", value: "[PROJECT NAME]" },
+            { key: "Initial consultation", value: "$125.00" },
+            { key: "Reply", value: "Within 24 hours" },
+          ]}
+        />
       </Section>
 
       <CtaBand />

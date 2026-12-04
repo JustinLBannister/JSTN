@@ -1,0 +1,101 @@
+@use "abstracts" as *;
+
+// Modal: bordered panel over a dimmed page. Full width on phones; 920px (or 760px --narrow) from sm.
+.jstn-modal {
+  --modal-width: 920px;
+  --modal-pad: 24px 20px 32px;
+  --modal-gap: 24px;
+  --modal-title: var(--text-modal-title-sm);
+
+  width: min(var(--modal-width), 100%);
+  max-width: 100%;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-fg);
+
+  @include mq(sm) {
+    --modal-pad: 40px;
+    --modal-gap: 32px;
+    --modal-title: var(--text-modal-title);
+
+    width: min(var(--modal-width), calc(100% - 2 * var(--space-page)));
+    max-height: calc(100dvh - 80px);
+  }
+
+  &--narrow { --modal-width: 760px; }
+
+  &::backdrop {
+    background: color-mix(in srgb, var(--color-bg) 80%, transparent);
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--modal-gap);
+    padding: var(--modal-pad);
+    border: var(--hairline) solid var(--color-line-strong);
+    background: var(--color-bg);
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__eyebrow {
+    color: var(--color-muted);
+    @include label;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--modal-title);
+    font-weight: var(--weight-medium);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  &__stop {
+    color: var(--color-accent);
+  }
+
+  &__close {
+    display: flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: var(--hairline) solid var(--color-line-strong);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    cursor: pointer;
+    @include motion(border-color var(--dur-fast) ease);
+
+    @include hover-focus {
+      border-color: var(--color-fg);
+    }
+  }
+
+  &__close-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// The page behind an open modal does not scroll.
+html:has(.jstn-modal[open]) {
+  overflow: hidden;
+}

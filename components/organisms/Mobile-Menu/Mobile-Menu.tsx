@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import Button from "@/components/atoms/Button/Button";
+import StartProjectButton from "@/components/atoms/Start-Project-Button/Start-Project-Button";
 import Plus from "@/components/atoms/Icon/Plus";
 import StatusChips from "@/components/molecules/Status-Chips/Status-Chips";
 import { isCurrent } from "@/components/organisms/Main-Nav/Main-Nav";
@@ -96,10 +96,7 @@ export default function MobileMenu({ id, open, items, onNavigate }: MobileMenuPr
             { tag: "Local time", city: settings.city, timeZone: settings.timeZone },
           ]}
         />
-        {/* TODO(step 9): open the Start a project modal instead of going to Contact. */}
-        <Button href="/contact" block>
-          Start a project
-        </Button>
+        <StartProjectButton block />
         <div className="jstn-mobile-menu__contact">
           <a className="jstn-mobile-menu__contact-link" href={`tel:${settings.phone}`}>
             {settings.phone}

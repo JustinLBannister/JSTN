@@ -1,0 +1,23 @@
+@use "abstracts" as *;
+
+// Checkbox: native input (accent tick) and label, 44px tall.
+.jstn-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+
+  &__input {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  &__label {
+    font-size: var(--text-body);
+    cursor: pointer;
+  }
+}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { START_PROJECT_EVENT } from "@/lib/forms";
 import Button from "@/components/atoms/Button/Button";
 import MenuToggle from "@/components/atoms/Menu-Toggle/Menu-Toggle";
 import ProgressRuler from "@/components/atoms/Progress-Ruler/Progress-Ruler";
@@ -20,6 +21,13 @@ export default function SiteHeader() {
 
   // Close the menu on navigation.
   useEffect(() => setMenuOpen(false), [pathname]);
+
+  // The Start a project modal opens over everything, so the menu closes first.
+  useEffect(() => {
+    const close = () => setMenuOpen(false);
+    window.addEventListener(START_PROJECT_EVENT, close);
+    return () => window.removeEventListener(START_PROJECT_EVENT, close);
+  }, []);
 
   // While the menu is open: freeze the page where it is and close on Escape.
   // Pinning the body (not just overflow: hidden) also holds on iOS Safari; closing puts
