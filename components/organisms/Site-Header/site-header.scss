@@ -24,7 +24,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px 32px;
-    padding: 14px 20px;
+    padding: 14px var(--space-page); // same gutter as the ruler and page at every width
 
     @include mq(lg) {
       padding: 16px var(--space-page);
