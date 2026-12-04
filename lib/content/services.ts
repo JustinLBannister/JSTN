@@ -24,13 +24,13 @@ export const servicesPage = {
   specs: [
     { key: "Hourly rate", value: "$125 / hr" },
     { key: "Initial consult", value: "$125" },
-    { key: "Hosting", value: "$199 / month" },
+    { key: "Hosting", value: "$199 – $499 / month" },
     { key: "Out of scope", value: "$125 / hr flat" },
   ],
   statement:
     "I offer packages built from similar projects I have done before, to get you where you need to be. Extras can be added à la carte. Don’t see what you’re looking for? Not a problem. We can discuss it during our consult.",
   finePrint:
-    "Prices are typical ranges, not exact, and may vary with your needs. The right package or solution is settled after the initial consultation. All websites are hosted with WP Engine on my dedicated server at $199 a month, in addition to the package cost. Work outside of scope is billed at a flat $125 an hour.",
+    "Prices are typical ranges, not exact, and may vary with your needs. The right package or solution is settled after the initial consultation. All websites are hosted with WP Engine on my dedicated server, ranging from $199 to $499 a month, in addition to the package cost. Work outside of scope is billed at a flat $125 an hour.",
 };
 
 export const packages: ServicePackage[] = [
@@ -110,7 +110,7 @@ export const packages: ServicePackage[] = [
 export const offers: Offer[] = [
   {
     title: "Hosting",
-    price: "$199 / month",
+    price: "$199 – $499 / month",
     description: "WP Engine hosting on my dedicated server, set up with every website I build.",
   },
   {
