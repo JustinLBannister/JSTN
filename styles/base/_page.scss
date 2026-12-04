@@ -17,3 +17,13 @@ body {
 .jstn-main:focus {
   outline: none;
 }
+
+// Scroll lock while the mobile menu is open. Site-Header sets --jstn-scroll-y to the
+// negative scroll offset so the page stays visually where it was.
+.jstn-scroll-locked {
+  position: fixed;
+  top: var(--jstn-scroll-y, 0);
+  right: 0;
+  left: 0;
+  overflow: hidden;
+}

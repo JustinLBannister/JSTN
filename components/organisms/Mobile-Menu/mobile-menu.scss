@@ -2,7 +2,7 @@
 
 // Mobile-Menu: full-height panel that opens beneath the header (the header stays put).
 .jstn-mobile-menu {
-  --mobile-menu-top: 82px; // header (72px) + ruler line (10px)
+  --mobile-menu-top: 72px; // directly under the header bar; the ruler hides while the menu is open
   --mobile-menu-line: var(--color-line);
   --mobile-menu-row-press: var(--color-hover);
 

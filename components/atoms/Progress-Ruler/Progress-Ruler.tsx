@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import "./progress-ruler.scss";
 
 // Scroll progress for the whole page, 0 to 100.
-export default function ProgressRuler() {
+// hidden: removes it from view (and from assistive tech) while the mobile menu is open.
+export default function ProgressRuler({ hidden = false }: { hidden?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
 
@@ -33,7 +34,8 @@ export default function ProgressRuler() {
   return (
     <div
       ref={ref}
-      className="jstn-progress-ruler"
+      className={["jstn-progress-ruler", hidden && "jstn-progress-ruler--hidden"].filter(Boolean).join(" ")}
+      aria-hidden={hidden || undefined}
       role="progressbar"
       aria-label="Page scroll progress"
       aria-valuemin={0}

@@ -21,22 +21,27 @@ export default function SiteHeader() {
   // Close the menu on navigation.
   useEffect(() => setMenuOpen(false), [pathname]);
 
-  // While the menu is open: lock page scroll and close on Escape.
+  // While the menu is open: freeze the page where it is and close on Escape.
+  // Pinning the body (not just overflow: hidden) also holds on iOS Safari; closing puts
+  // the reader back at the exact scroll position they left.
   useEffect(() => {
     if (!menuOpen) return;
-    const root = document.documentElement;
-    const previous = root.style.overflow;
-    root.style.overflow = "hidden";
+    const { body } = document;
+    const scrollY = window.scrollY;
+    body.classList.add("jstn-scroll-locked");
+    body.style.setProperty("--jstn-scroll-y", `-${scrollY}px`);
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
-      root.style.overflow = previous;
+      body.classList.remove("jstn-scroll-locked");
+      body.style.removeProperty("--jstn-scroll-y");
+      window.scrollTo({ top: scrollY, behavior: "instant" });
       window.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
 
   return (
-    <header className="jstn-site-header">
+    <header className={["jstn-site-header", menuOpen && "jstn-site-header--menu-open"].filter(Boolean).join(" ")}>
       <div className="jstn-site-header__bar">
         <div className="jstn-site-header__brand-group">
           <Link className="jstn-site-header__brand" href="/" aria-label="JSTN home">
@@ -52,7 +57,7 @@ export default function SiteHeader() {
         </Button>
         <MenuToggle open={menuOpen} controls={MENU_ID} onToggle={() => setMenuOpen((open) => !open)} />
       </div>
-      <ProgressRuler />
+      <ProgressRuler hidden={menuOpen} />
       <MobileMenu id={MENU_ID} open={menuOpen} items={primaryNav} onNavigate={() => setMenuOpen(false)} />
     </header>
   );

@@ -21,6 +21,10 @@
     transparent var(--progress-ruler-step)
   );
 
+  &--hidden {
+    visibility: hidden;
+  }
+
   &__fill {
     position: absolute;
     top: -1px;

@@ -11,6 +11,13 @@
   z-index: 10;
   background: var(--site-header-bg);
 
+  // The page body is pinned while the menu is open, so the header pins itself to the viewport.
+  &--menu-open {
+    position: fixed;
+    right: 0;
+    left: 0;
+  }
+
   &__bar {
     display: flex;
     flex-wrap: wrap;
