@@ -1,3 +1,4 @@
+import Link from "next/link";
 import FooterWordmark from "@/components/atoms/Footer-Wordmark/Footer-Wordmark";
 import { settings } from "@/lib/site";
 import "./site-footer.scss";
@@ -17,9 +18,14 @@ export default function SiteFooter() {
             {settings.role}
           </span>
         </p>
-        <a className="jstn-site-footer__link" href={settings.linkedinUrl}>
-          LinkedIn
-        </a>
+        <nav className="jstn-site-footer__links" aria-label="Footer">
+          <Link className="jstn-site-footer__link" href="/sitemap">
+            Sitemap
+          </Link>
+          <a className="jstn-site-footer__link" href={settings.linkedinUrl}>
+            LinkedIn
+          </a>
+        </nav>
       </footer>
     </>
   );

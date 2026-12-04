@@ -467,7 +467,9 @@ export default function Styleguide() {
           <ExperienceList items={experience.slice(0, 2)} />
         </Specimen>
         <Specimen name="Tag-Group">
-          <TagGroup label={toolbox[0].label} items={toolbox[0].items} />
+          <ul className="jstn-styleguide__plain">
+            <TagGroup label={toolbox[0].label} items={toolbox[0].items} />
+          </ul>
         </Specimen>
         <Specimen name="Timeline-Row">
           <Timeline entries={story.slice(0, 2)} />

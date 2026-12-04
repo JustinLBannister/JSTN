@@ -1,6 +1,6 @@
 @use "abstracts" as *;
 
-// Site-Footer: name and role on the left, LinkedIn on the right.
+// Site-Footer: name and role on the left, Sitemap and LinkedIn on the right.
 // Phones stack name over role (no dash); from sm they share a line.
 .jstn-site-footer {
   --site-footer-line: var(--color-line);
@@ -46,6 +46,11 @@
 
   &__role {
     color: var(--color-muted);
+  }
+
+  &__links {
+    display: flex;
+    gap: 24px;
   }
 
   &__link {

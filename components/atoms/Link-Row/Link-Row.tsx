@@ -3,7 +3,8 @@ import "./link-row.scss";
 
 export type LinkRowData = { href: string; label: string; value: string; note: string };
 
-// A full-width contact link: label, value, note and an arrow, between hairlines.
+// A full-width link: label, value, note and an arrow, between hairlines.
+// External links open in a new tab and point up-right; site links point right.
 export default function LinkRow({ href, label, value, note }: LinkRowData) {
   const external = href.startsWith("http");
   return (
@@ -11,7 +12,7 @@ export default function LinkRow({ href, label, value, note }: LinkRowData) {
       <span className="jstn-link-row__label">{label}</span>
       <span className="jstn-link-row__value">{value}</span>
       <span className="jstn-link-row__note">{note}</span>
-      <Arrow className="jstn-link-row__arrow" direction="up-right" />
+      <Arrow className="jstn-link-row__arrow" direction={external ? "up-right" : "right"} />
     </a>
   );
 }

@@ -41,9 +41,18 @@ export default function SiteHeader() {
     const scrollY = window.scrollY;
     body.classList.add("jstn-scroll-locked");
     body.style.setProperty("--jstn-scroll-y", `-${scrollY}px`);
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    // Keep keyboard focus inside the menu: the page behind it can't be reached.
+    const behind = [document.getElementById("main"), document.querySelector<HTMLElement>(".jstn-site-footer")];
+    behind.forEach((element) => element && (element.inert = true));
+    // Escape closes the menu and hands focus back to the toggle, since the menu goes inert.
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      document.querySelector<HTMLElement>(`[aria-controls="${MENU_ID}"]`)?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => {
+      behind.forEach((element) => element && (element.inert = false));
       body.classList.remove("jstn-scroll-locked");
       body.style.removeProperty("--jstn-scroll-y");
       window.scrollTo({ top: scrollY, behavior: "instant" });
