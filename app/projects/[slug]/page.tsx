@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: Params) {
       }
     >
       {parts.map((part, index) => (
-        <ProjectSection key={part.title} part={part} index={index} />
+        <ProjectSection key={part.slug} part={part} index={index} href={`/projects/${project.slug}/${part.slug}`} />
       ))}
       <CtaBand />
     </InnerPage>

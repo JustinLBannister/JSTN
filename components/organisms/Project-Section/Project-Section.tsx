@@ -1,11 +1,12 @@
+import TextLink from "@/components/atoms/Text-Link/Text-Link";
 import Gallery from "@/components/molecules/Gallery/Gallery";
 import type { ProjectPart } from "@/lib/content/projects";
 import "./project-section.scss";
 
-type ProjectSectionProps = { part: ProjectPart; index: number };
+type ProjectSectionProps = { part: ProjectPart; index: number; /** The sub-project's own page. */ href?: string };
 
 // One project inside a project detail page: label line, title beside summary, then its gallery.
-export default function ProjectSection({ part, index }: ProjectSectionProps) {
+export default function ProjectSection({ part, index, href }: ProjectSectionProps) {
   const number = String(index + 1).padStart(2, "0");
   const count = part.shots.length;
   const unit = part.shots.every((shot) => shot.video) ? "video" : part.layout === "single" ? "image" : "screen";
@@ -23,7 +24,14 @@ export default function ProjectSection({ part, index }: ProjectSectionProps) {
         <h2 className="jstn-project-section__title" id={titleId}>
           {part.title}
         </h2>
-        <p className="jstn-project-section__summary">{part.summary}</p>
+        <div className="jstn-project-section__aside">
+          <p className="jstn-project-section__summary">{part.summary}</p>
+          {href && (
+            <TextLink href={href}>
+              View project<span className="jstn-project-section__sr"> {part.title}</span>
+            </TextLink>
+          )}
+        </div>
       </div>
       <Gallery layout={part.layout} shots={part.shots} name={part.title} />
     </section>

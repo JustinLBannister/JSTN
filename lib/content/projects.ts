@@ -10,6 +10,8 @@ const uploads = `${media}/2020/07`;
 export type GalleryShot = { label: string; src?: string; video?: string };
 
 export type ProjectPart = {
+  /** URL segment of the sub-project page: /projects/<project>/<slug>. */
+  slug: string;
   title: string;
   summary: string;
   /** "wide" = 16:9 screens, "tall" = 3:4 phone screens, "single" = one 16:9 image. */
@@ -57,6 +59,7 @@ export const projects: Project[] = [
         "Wide-ranging work across digital signage, native applications and the web: reimagining customer journeys for a more touchless experience while keeping engagement at pre-pandemic levels.",
       parts: [
         {
+          slug: "retail-3-0-store-experience",
           title: "Cox Retail 3.0 Store Experience",
           summary:
             "An in-store iPad remote for the Retail 3.0 store experience, covering resting, products, HomeLife overview and demo screens.",
@@ -71,6 +74,7 @@ export const projects: Project[] = [
           ],
         },
         {
+          slug: "discover-cox-app",
           title: "Discover Cox App",
           summary: "A mobile app showing Cox products and Contour TV.",
           layout: "tall",
@@ -82,6 +86,7 @@ export const projects: Project[] = [
           ],
         },
         {
+          slug: "the-connections-project",
           title: "The Connections Project",
           summary: "[ADD A LINE ABOUT THIS PROJECT]",
           layout: "single",
@@ -113,12 +118,14 @@ export const projects: Project[] = [
         "Sagepath was a place that allowed me to work closely with the designers and help facilitate the UI/UX process on several projects, and get responsive design off the ground for clients as it was becoming an industry standard.",
       parts: [
         {
+          slug: "world-of-coca-cola",
           title: "World of Coca-Cola Timeline",
           summary: "Interactive experiences for The World of Coca-Cola’s bottle room in Atlanta.",
           layout: "single",
           shots: [{ label: "Interactive timeline", video: `${media}/2020/08/world-of-coca-cola-timeline.mov` }],
         },
         {
+          slug: "home-depot-annual-report",
           title: "Home Depot Annual Report",
           summary: "[ADD A LINE ABOUT THIS PROJECT]",
           layout: "single",
@@ -131,4 +138,11 @@ export const projects: Project[] = [
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
+}
+
+export function getProjectPart(slug: string, partSlug: string) {
+  const project = getProject(slug);
+  const parts = project?.detail?.parts ?? [];
+  const index = parts.findIndex((part) => part.slug === partSlug);
+  return project && index >= 0 ? { project, part: parts[index], index, total: parts.length } : undefined;
 }
