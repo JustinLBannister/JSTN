@@ -1,0 +1,63 @@
+@use "abstracts" as *;
+
+// Package-Row: one service package with meta, title, description, inclusions and a link.
+.jstn-package-row {
+  --package-row-line: var(--color-line);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 56px;
+  padding: 28px 0;
+  border-top: var(--hairline) solid var(--package-row-line);
+  scroll-margin-top: 120px; // nav dropdown links jump here
+
+  &__head {
+    flex: 1 1 360px;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--color-muted);
+    @include label;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--text-h3);
+    font-weight: var(--weight-medium);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  &__body {
+    flex: 999 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__text {
+    max-width: 680px;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-body-lg);
+    line-height: 1.45;
+  }
+}
+
+// The list of rows closes with a hairline.
+.jstn-package-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border-bottom: var(--hairline) solid var(--color-line);
+  list-style: none;
+}

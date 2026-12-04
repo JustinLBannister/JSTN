@@ -1,0 +1,12 @@
+@use "abstracts" as *;
+
+// Statement: the large intro line below a hero.
+.jstn-statement {
+  max-width: 1040px;
+  margin: 0;
+  font-size: var(--text-statement);
+  font-weight: var(--weight-medium);
+  line-height: 1.12;
+  letter-spacing: var(--tracking-tight);
+  text-wrap: pretty;
+}

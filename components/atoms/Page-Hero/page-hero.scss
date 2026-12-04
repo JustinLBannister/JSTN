@@ -1,0 +1,19 @@
+@use "abstracts" as *;
+
+// Page-Hero: the page's one <h1>, ending in a crimson mark ("." or "?").
+.jstn-page-hero {
+  --page-hero-size: var(--text-hero);
+
+  margin: 0;
+  font-size: var(--page-hero-size);
+  font-weight: var(--weight-medium);
+  line-height: 0.92;
+  letter-spacing: var(--tracking-hero);
+
+  &--home { --page-hero-size: var(--text-hero-home); }
+
+  // Decorative punctuation in the accent. Large display text, so 3:1 contrast is acceptable here.
+  &__stop {
+    color: var(--color-accent);
+  }
+}

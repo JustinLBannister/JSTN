@@ -1,0 +1,40 @@
+@use "abstracts" as *;
+
+// Inner-Page: Page-Strip, then the page's sections spaced down the page.
+.jstn-inner-page {
+  --inner-page-gap: var(--space-section-sm);
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--inner-page-gap);
+    padding: 44px var(--space-page) 56px;
+
+    @include mq(sm) {
+      --inner-page-gap: var(--space-section);
+
+      padding: clamp(48px, 6vw, 80px) var(--space-page) clamp(56px, 7vw, 96px);
+    }
+  }
+
+  // Hero, specs, statement and action, grouped tighter than sections.
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    @include mq(sm) {
+      gap: 40px;
+    }
+  }
+
+  // On phones the intro's action button runs full width.
+  &__action {
+    display: flex;
+    flex-direction: column;
+
+    @include mq(sm) {
+      flex-direction: row;
+    }
+  }
+}

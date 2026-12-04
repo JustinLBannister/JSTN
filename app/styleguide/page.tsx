@@ -9,6 +9,13 @@ import Wordmark from "@/components/molecules/Wordmark/Wordmark";
 import PageStrip from "@/components/molecules/Page-Strip/Page-Strip";
 import StatusChips from "@/components/molecules/Status-Chips/Status-Chips";
 import { settings } from "@/lib/site";
+import Statement from "@/components/atoms/Statement/Statement";
+import CtaBand from "@/components/molecules/Cta-Band/Cta-Band";
+import { OfferGrid } from "@/components/molecules/Offer-Card/Offer-Card";
+import { PackageList } from "@/components/molecules/Package-Row/Package-Row";
+import Section from "@/components/molecules/Section/Section";
+import SpecRow from "@/components/molecules/Spec-Row/Spec-Row";
+import { offers, packages, servicesPage } from "@/lib/content/services";
 import "./styleguide.scss";
 
 export const metadata: Metadata = {
@@ -98,6 +105,21 @@ export default function Styleguide() {
           ]}
         />
       </section>
+
+      <Section index="01" title="Section · Section-Header" note="Fig. 01 · Note">
+        <Statement>{servicesPage.statement}</Statement>
+        <SpecRow specs={servicesPage.specs} label="Example specs" />
+      </Section>
+
+      <Section index="02" title="Package-Row" note="One of four" gap="sm">
+        <PackageList packages={packages.slice(0, 1)} />
+      </Section>
+
+      <Section index="03" title="Offer-Card" note="Ongoing support" gap="lg">
+        <OfferGrid offers={offers} />
+      </Section>
+
+      <CtaBand />
     </div>
   );
 }

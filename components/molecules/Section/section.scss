@@ -1,0 +1,14 @@
+@use "abstracts" as *;
+
+// Section: a Section-Header followed by its content. The gap differs by section in the design.
+.jstn-section {
+  --section-gap: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  scroll-margin-top: 120px; // clears the sticky header when jumped to by anchor
+
+  &--gap-sm { --section-gap: 16px; }
+  &--gap-lg { --section-gap: 40px; }
+}

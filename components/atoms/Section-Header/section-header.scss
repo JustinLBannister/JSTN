@@ -1,0 +1,22 @@
+@use "abstracts" as *;
+
+// Section-Header: "[01] Title" on the left, a muted note on the right, over a hairline.
+.jstn-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 32px;
+  padding-top: 16px;
+  border-top: var(--hairline) solid var(--color-line);
+  @include label;
+
+  &__title {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  &__note {
+    color: var(--color-muted);
+  }
+}
