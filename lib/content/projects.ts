@@ -1,0 +1,100 @@
+import type { Spec } from "@/components/molecules/Spec-Row/Spec-Row";
+
+// Projects. Static until step 10, when the Project post type in WordPress feeds this.
+// Projects 03 and 04 in the design (Fieldnote Health, Copperline Coffee) are invented placeholders and are not shipped.
+
+export type GalleryShot = { label: string };
+
+export type ProjectPart = {
+  title: string;
+  summary: string;
+  /** "wide" = 16:9 screens, "tall" = 3:4 phone screens, "single" = one 16:9 image. */
+  layout: "wide" | "tall" | "single";
+  shots: GalleryShot[];
+};
+
+export type Project = {
+  slug: string;
+  context: string;
+  disciplines: string;
+  title: string;
+  client: string;
+  role: string;
+  summary: string;
+  hasDetail: boolean;
+  preview: { caption: string; headline: string; note: string };
+  detail?: { specs: Spec[]; statement: string; parts: ProjectPart[] };
+};
+
+export const projectsPage = {
+  intro: "Two projects, from first brief to launch.",
+  note: "Selected work",
+};
+
+export const projects: Project[] = [
+  {
+    slug: "cox-communications",
+    context: "The Brand Studio",
+    disciplines: "Digital signage · Native apps · Web",
+    title: "Cox Communications",
+    client: "Cox Communications",
+    role: "Senior Developer",
+    summary: "Digital signage, native apps and web projects, reimagining customer journeys for a more touchless experience.",
+    hasDetail: true,
+    preview: { caption: "iPad remote", headline: "Retail 3.0 Store Experience.", note: "3 projects inside" },
+    detail: {
+      specs: [
+        { key: "Role", value: "Senior Developer" },
+        { key: "Team", value: "The Brand Studio" },
+        { key: "Scope", value: "Digital signage · Native apps · Web" },
+        { key: "Projects", value: "03" },
+      ],
+      statement:
+        "Wide-ranging work across digital signage, native applications and the web: reimagining customer journeys for a more touchless experience while keeping engagement at pre-pandemic levels.",
+      parts: [
+        {
+          title: "Cox Retail 3.0 Store Experience",
+          summary:
+            "An in-store iPad remote for the Retail 3.0 store experience, covering resting, products, HomeLife overview and demo screens.",
+          layout: "wide",
+          shots: [
+            { label: "Resting" },
+            { label: "Products" },
+            { label: "HomeLife overview" },
+            { label: "HomeLife demo · start" },
+            { label: "HomeLife demo" },
+            { label: "HomeLife demo · stop" },
+          ],
+        },
+        {
+          title: "Discover Cox App",
+          summary: "A mobile app showing Cox products and Contour TV.",
+          layout: "tall",
+          shots: [{ label: "App home" }, { label: "Products" }, { label: "Contour TV" }, { label: "Contour TV · two" }],
+        },
+        {
+          title: "The Connections Project",
+          summary: "[ADD A LINE ABOUT THIS PROJECT]",
+          layout: "single",
+          shots: [{ label: "The Connections Project" }],
+        },
+      ],
+    },
+  },
+  {
+    slug: "sagepath",
+    context: "Agency",
+    disciplines: "Front-end · UI/UX · Responsive",
+    title: "Sagepath",
+    client: "Sagepath",
+    role: "Front-End Developer",
+    summary:
+      "Front-end work alongside designers, bringing responsive design to clients, plus interactive experiences for The World of Coca-Cola’s bottle room in Atlanta.",
+    hasDetail: false,
+    preview: { caption: "Interactive timeline", headline: "World of Coca-Cola Timeline.", note: "World of Coca-Cola · Home Depot" },
+  },
+];
+
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
+}

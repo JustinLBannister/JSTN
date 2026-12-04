@@ -16,7 +16,7 @@
   &--large {
     --info-card-title-size: var(--text-h2);
     --info-card-title-leading: 1.02;
-    --info-card-title-tracking: -0.035em;
+    --info-card-title-tracking: var(--tracking-h2);
   }
 
   &__meta {

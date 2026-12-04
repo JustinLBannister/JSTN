@@ -1,0 +1,37 @@
+@use "abstracts" as *;
+
+// Gallery: a grid of project screens. One column on phones (two for tall phone screens),
+// then as many columns as fit the minimum width.
+.jstn-gallery {
+  --gallery-gap: 16px;
+  --gallery-min: 320px;
+  --gallery-phone-cols: 1;
+
+  display: grid;
+  grid-template-columns: repeat(var(--gallery-phone-cols), minmax(0, 1fr));
+  gap: var(--gallery-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(sm) {
+    --gallery-gap: 24px;
+
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--gallery-min), 100%), 1fr));
+  }
+
+  &--cols-4 {
+    --gallery-min: 220px;
+    --gallery-phone-cols: 2;
+  }
+
+  &--single {
+    @include mq(sm) {
+      grid-template-columns: minmax(0, 760px);
+    }
+  }
+
+  &__item {
+    min-width: 0;
+  }
+}

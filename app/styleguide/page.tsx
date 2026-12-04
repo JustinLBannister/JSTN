@@ -16,6 +16,9 @@ import { PackageList } from "@/components/molecules/Package-Row/Package-Row";
 import Section from "@/components/molecules/Section/Section";
 import SpecRow from "@/components/molecules/Spec-Row/Spec-Row";
 import { offers, packages, servicesPage } from "@/lib/content/services";
+import Gallery from "@/components/molecules/Gallery/Gallery";
+import PreviewPanel from "@/components/molecules/Preview-Panel/Preview-Panel";
+import StepStrip from "@/components/molecules/Step-Strip/Step-Strip";
 import "./styleguide.scss";
 
 export const metadata: Metadata = {
@@ -85,6 +88,13 @@ export default function Styleguide() {
       <section className="jstn-styleguide__section" aria-labelledby="sg-strip">
         <h2 id="sg-strip" className="jstn-label jstn-label--muted">Page-Strip</h2>
         <PageStrip index="04" title="Projects" note="Selected work" status={settings.availabilityNote} />
+        <PageStrip
+          index="04"
+          title="Projects"
+          crumb="Cox Communications"
+          note="Project 01 of 02"
+          back={{ href: "/projects", label: "All projects", shortLabel: "All" }}
+        />
       </section>
 
       <section className="jstn-styleguide__section" aria-labelledby="sg-chips">
@@ -117,6 +127,15 @@ export default function Styleguide() {
 
       <Section index="03" title="Offer-Card" note="Ongoing support" gap="lg">
         <OfferGrid offers={offers} />
+      </Section>
+
+      <Section index="04" title="Step-Strip · Preview-Panel" note="Projects list" gap="lg">
+        <StepStrip />
+        <PreviewPanel caption="Fig. 01 · iPad remote" headline="Retail 3.0 Store Experience." note="3 projects inside" />
+      </Section>
+
+      <Section index="05" title="Gallery" note="--cols-4" gap="lg">
+        <Gallery layout="tall" shots={[{ label: "App home" }, { label: "Products" }, { label: "Contour TV" }, { label: "Contour TV · two" }]} />
       </Section>
 
       <CtaBand />

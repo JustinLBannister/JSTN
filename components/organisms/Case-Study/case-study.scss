@@ -1,0 +1,126 @@
+@use "abstracts" as *;
+
+// Case-Study: one project on the Projects page. Phones read top to bottom with the preview
+// after the title; from md the details sit in a column beside a large preview.
+.jstn-case-study {
+  --case-study-number: 96px;
+  --case-study-title: 32px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 28px;
+  border-top: var(--hairline) solid var(--color-line);
+  scroll-margin-top: 120px;
+
+  // On phones the info column dissolves so the preview can slot between its children.
+  &__info {
+    display: contents;
+  }
+
+  &__number-row { order: 1; display: flex; align-items: baseline; gap: 14px; }
+  &__meta { order: 2; }
+  &__heading { order: 3; }
+  &__preview { order: 4; }
+  &__summary { order: 5; }
+  &__action { order: 6; }
+  &__steps { order: 7; }
+
+  &__number {
+    font-size: var(--case-study-number);
+    font-weight: var(--weight-medium);
+    line-height: 0.9;
+    letter-spacing: var(--tracking-hero);
+  }
+
+  &__count,
+  &__role {
+    color: var(--color-muted);
+    @include label;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    color: var(--color-muted);
+    @include label;
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--case-study-title);
+    font-weight: var(--weight-medium);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  &__role {
+    margin: 0;
+  }
+
+  &__summary {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-body);
+    line-height: 1.45;
+  }
+
+  &__action {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @include mq(md) {
+    --case-study-number: clamp(72px, 9vw, 128px);
+    --case-study-title: clamp(30px, 3vw, 42px);
+
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 40px 56px;
+    padding-top: 32px;
+
+    &__info {
+      flex: 1 1 360px;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    &__number-row { gap: 16px; }
+
+    &__meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 16px;
+    }
+
+    &__preview {
+      flex: 999 1 520px;
+      min-width: 0;
+    }
+
+    &__summary {
+      font-size: var(--text-body-lg);
+    }
+
+    &__action {
+      flex-direction: row;
+    }
+
+    &__steps {
+      margin-top: auto;
+      padding-top: 12px;
+    }
+  }
+}

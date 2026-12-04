@@ -19,12 +19,22 @@
 
   // Hero, specs, statement and action, grouped tighter than sections.
   &__intro {
+    --inner-page-intro-gap: 28px;
+
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: var(--inner-page-intro-gap);
 
     @include mq(sm) {
-      gap: 40px;
+      --inner-page-intro-gap: 40px;
+    }
+
+    &--tight {
+      --inner-page-intro-gap: 20px;
+
+      @include mq(sm) {
+        --inner-page-intro-gap: 24px;
+      }
     }
   }
 

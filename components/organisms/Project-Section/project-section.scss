@@ -1,0 +1,73 @@
+@use "abstracts" as *;
+
+// Project-Section: one project on a project detail page.
+.jstn-project-section {
+  --project-section-line: var(--color-line);
+  --project-section-gap: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--project-section-gap);
+  padding-top: 16px;
+  border-top: var(--hairline) solid var(--project-section-line);
+
+  @include mq(sm) {
+    --project-section-gap: 32px;
+  }
+
+  &__label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    @include label;
+
+    @include mq(sm) {
+      gap: 6px 32px;
+    }
+  }
+
+  &__fig {
+    color: var(--color-muted);
+  }
+
+  // Stacked on phones; title beside summary from sm, summary aligned to the title's last line.
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    @include mq(sm) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px 56px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--text-h2);
+    font-weight: var(--weight-medium);
+    line-height: 1.02;
+    letter-spacing: var(--tracking-h2);
+
+    @include mq(sm) {
+      flex: 1 1 420px;
+    }
+  }
+
+  &__summary {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-body);
+    line-height: 1.45;
+
+    @include mq(sm) {
+      flex: 1 1 360px;
+      max-width: 520px;
+      font-size: var(--text-body-lg);
+    }
+  }
+}

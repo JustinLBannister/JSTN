@@ -27,9 +27,9 @@ npm run dev                  # http://localhost:3000
 |---|---|
 | `app/` | Next.js routes and layout (the "pages" tier). Fonts load in `app/fonts.ts`. `/styleguide` previews components. |
 | `components/atoms/` | Smallest pieces: Stop, Button, Text-Link, Tag, Icon, Menu-Toggle, Progress-Ruler, Footer-Wordmark, Local-Time, Skip-Link |
-| `components/molecules/` | Atoms combined: Wordmark, Monogram, Toggle-Group, Nav-Dropdown, Status-Chips, Page-Strip |
-| `components/organisms/` | Full UI sections: Site-Header, Main-Nav, Mobile-Menu, Site-Footer |
-| `components/templates/` | Page layouts that arrange organisms |
+| `components/molecules/` | Atoms combined: Wordmark, Monogram, Toggle-Group, Nav-Dropdown, Status-Chips, Page-Strip, Section, Spec-Row, Cta-Band, Figure, Info-Card, Gallery, Preview-Panel, Step-Strip and more |
+| `components/organisms/` | Full UI sections: Site-Header, Main-Nav, Mobile-Menu, Site-Footer, Case-Study, Project-Section |
+| `components/templates/` | Page layouts that arrange organisms: Inner-Page |
 | `styles/` | `main.scss` entry, `tokens/`, `base/`, `abstracts/` (mixins, breakpoints) |
 | `lib/site.ts` | Static nav and site settings until WordPress is wired up (step 10) |
 | `lib/wordpress.ts` | Small WPGraphQL client, used from step 10 of the build order |

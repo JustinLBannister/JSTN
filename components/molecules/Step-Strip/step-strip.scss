@@ -1,0 +1,33 @@
+@use "abstracts" as *;
+
+// Step-Strip: Brief, Build, Launch as three equal columns over strong hairlines.
+.jstn-step-strip {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: var(--hairline) solid var(--color-line-strong);
+  }
+
+  &__index {
+    color: var(--color-muted);
+    @include label;
+  }
+
+  &__name {
+    font-size: 16px;
+    font-weight: var(--weight-medium);
+
+    @include mq(md) {
+      font-size: var(--text-body);
+    }
+  }
+}

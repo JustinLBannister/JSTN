@@ -2,15 +2,32 @@
 
 // Page-Hero: the page's one <h1>, ending in a crimson mark ("." or "?").
 .jstn-page-hero {
-  --page-hero-size: var(--text-hero);
+  --page-hero-size: var(--text-hero-sm);
+  --page-hero-leading: 0.92;
 
   margin: 0;
   font-size: var(--page-hero-size);
   font-weight: var(--weight-medium);
-  line-height: 0.92;
+  line-height: var(--page-hero-leading);
   letter-spacing: var(--tracking-hero);
 
+  @include mq(sm) {
+    --page-hero-size: var(--text-hero);
+  }
+
+  // Modifiers come after the base media query so they win at every width.
   &--home { --page-hero-size: var(--text-hero-home); }
+
+  // Long client names: fixed 46px on phones, then the project scale.
+  &--project {
+    --page-hero-size: var(--text-hero-project-sm);
+    --page-hero-leading: 0.96;
+
+    @include mq(sm) {
+      --page-hero-size: var(--text-hero-project);
+      --page-hero-leading: 0.92;
+    }
+  }
 
   // Decorative punctuation in the accent. Large display text, so 3:1 contrast is acceptable here.
   &__stop {

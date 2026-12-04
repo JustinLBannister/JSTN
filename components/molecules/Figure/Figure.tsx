@@ -7,7 +7,7 @@ type FigureProps = {
   alt?: string;
   label: string;
   note?: string;
-  ratio?: "16:9" | "4:3" | "1:1";
+  ratio?: "16:9" | "4:3" | "3:4" | "1:1";
   placeholder?: string;
   width?: number;
   height?: number;
@@ -15,7 +15,7 @@ type FigureProps = {
   priority?: boolean;
 };
 
-const ratioClass = { "16:9": null, "4:3": "jstn-figure--four-three", "1:1": "jstn-figure--square" };
+const ratioClass = { "16:9": null, "4:3": "jstn-figure--four-three", "3:4": "jstn-figure--three-four", "1:1": "jstn-figure--square" };
 
 export default function Figure({
   src,

@@ -23,7 +23,7 @@ export const services: NavChild[] = [
 // Only the real projects. 03 and 04 in the reference are invented and never ship.
 export const projects: NavChild[] = [
   { label: "Cox Communications", href: "/projects/cox-communications" },
-  { label: "Sagepath", href: "/projects/sagepath" },
+  { label: "Sagepath", href: "/projects#sagepath" },
 ];
 
 export const primaryNav: NavItem[] = [

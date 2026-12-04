@@ -1,18 +1,31 @@
 @use "abstracts" as *;
 
 // Page-Strip: index, note and status line at the top of every inner page.
+// --nav: project detail version, with a breadcrumb and a back link instead of the status.
 .jstn-page-strip {
   --page-strip-line: var(--color-line);
+  --page-strip-padding-y: 14px;
 
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 6px 32px;
-  padding: 14px var(--space-page);
+  padding: var(--page-strip-padding-y) var(--space-page);
   border-bottom: var(--hairline) solid var(--page-strip-line);
   background: var(--color-bg);
   color: var(--color-muted);
   @include label;
+
+  &--nav {
+    --page-strip-padding-y: 0px;
+
+    gap: 6px 24px;
+
+    @include mq(sm) {
+      gap: 0 32px;
+    }
+  }
 
   &__index {
     color: var(--color-fg);
@@ -22,5 +35,35 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  // The project count only fits from sm up.
+  &--nav &__item {
+    display: none;
+
+    @include mq(sm) {
+      display: block;
+    }
+  }
+
+  // "All" on phones, "All projects" from sm. Screen readers always hear the full label.
+  &__back-short {
+    @include mq(sm) {
+      display: none;
+    }
+  }
+
+  &__back-full {
+    @include visually-hidden;
+
+    @include mq(sm) {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+    }
   }
 }
