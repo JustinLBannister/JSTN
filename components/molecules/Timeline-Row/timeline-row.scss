@@ -1,0 +1,73 @@
+@use "abstracts" as *;
+
+// Timeline-Row: a moment in a story. Phone: when, title, body stacked.
+// From md: "when" in a 132px column beside the title, body to the right.
+.jstn-timeline-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 0;
+  border-top: var(--hairline) solid var(--color-line);
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__when {
+    margin: 0;
+    color: var(--color-muted);
+    @include label;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--text-h3);
+    font-weight: var(--weight-medium);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  &__body {
+    max-width: 680px;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-body);
+    line-height: 1.45;
+  }
+
+  @include mq(md) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px 56px;
+    padding: 28px 0;
+
+    &__head {
+      flex: 1 1 360px;
+      max-width: 500px;
+      flex-direction: row;
+      gap: 24px;
+    }
+
+    &__when {
+      flex: 0 0 132px;
+      padding-top: 10px;
+    }
+
+    &__body {
+      flex: 999 1 420px;
+      min-width: 0;
+      font-size: var(--text-body-lg);
+    }
+  }
+}
+
+.jstn-timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border-bottom: var(--hairline) solid var(--color-line);
+  list-style: none;
+}

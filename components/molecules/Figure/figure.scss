@@ -1,8 +1,10 @@
 @use "abstracts" as *;
 
 // Figure: image with a mono caption line (label left, note right).
+// Without an image it shows an empty frame with a [bracketed] note, so missing art stays visible.
 .jstn-figure {
   --figure-ratio: 16 / 9;
+  --figure-border: var(--color-line);
 
   display: flex;
   flex-direction: column;
@@ -10,14 +12,30 @@
   margin: 0;
 
   &--square { --figure-ratio: 1 / 1; }
+  &--four-three { --figure-ratio: 4 / 3; }
 
-  &__image {
+  &__image,
+  &__placeholder {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: var(--figure-ratio);
+    border: var(--hairline) solid var(--figure-border);
+  }
+
+  &__image {
     object-fit: cover;
-    border: var(--hairline) solid var(--color-line);
+  }
+
+  &__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--color-surface);
+    color: var(--color-muted);
+    @include label;
+    text-align: center;
   }
 
   &__caption {

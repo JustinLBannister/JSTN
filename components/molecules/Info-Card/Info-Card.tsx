@@ -1,10 +1,10 @@
 import "./info-card.scss";
 
-export type InfoCardData = { meta?: string; metaEnd?: string; title: string; body: React.ReactNode };
+export type InfoCardData = { meta?: string; metaEnd?: string; title: string; body: React.ReactNode; large?: boolean };
 
-export default function InfoCard({ meta, metaEnd, title, body }: InfoCardData) {
+export default function InfoCard({ meta, metaEnd, title, body, large }: InfoCardData) {
   return (
-    <li className="jstn-info-card">
+    <li className={["jstn-info-card", large && "jstn-info-card--large"].filter(Boolean).join(" ")}>
       {(meta || metaEnd) && (
         <p className="jstn-info-card__meta">
           <span>{meta}</span>

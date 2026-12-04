@@ -11,6 +11,9 @@
   padding: 0;
   list-style: none;
 
+  // Two wide columns (scholarship recipients).
+  &--pairs { --card-grid-min: 420px; }
+
   // Toolbox groups: wider columns, gaps swapped.
   &--wide {
     --card-grid-min: 320px;

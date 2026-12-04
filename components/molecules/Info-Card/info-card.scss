@@ -2,11 +2,22 @@
 
 // Info-Card: meta line, title and body. Philanthropy, ventures, recipients, next steps.
 .jstn-info-card {
+  --info-card-title-size: var(--text-card-title);
+  --info-card-title-leading: 1.1;
+  --info-card-title-tracking: -0.02em;
+
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding-top: 16px;
   border-top: var(--hairline) solid var(--color-line);
+
+  // Large title (scholarship recipients).
+  &--large {
+    --info-card-title-size: var(--text-h2);
+    --info-card-title-leading: 1.02;
+    --info-card-title-tracking: -0.035em;
+  }
 
   &__meta {
     display: flex;
@@ -19,10 +30,10 @@
 
   &__title {
     margin: 0;
-    font-size: var(--text-card-title);
+    font-size: var(--info-card-title-size);
     font-weight: var(--weight-medium);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    line-height: var(--info-card-title-leading);
+    letter-spacing: var(--info-card-title-tracking);
   }
 
   &__body {

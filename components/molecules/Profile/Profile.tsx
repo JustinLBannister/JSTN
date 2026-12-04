@@ -13,7 +13,7 @@ export default function Profile({ lead, text, caption, place }: ProfileProps) {
           alt="Portrait of Justin L. Bannister"
           label={caption}
           note={place}
-          square
+          ratio="1:1"
           sizes="(min-width: 700px) 400px, 100vw"
         />
       </div>

@@ -49,7 +49,7 @@ export default function AboutPage() {
       </Section>
 
       <Section index="03" title="Toolbox" note={`${skillCount} skills`} gap="xl" id="toolbox">
-        <CardGrid wide label="Skills by group">
+        <CardGrid variant="wide" label="Skills by group">
           {toolbox.map((group) => (
             <TagGroup key={group.label} label={group.label} items={group.items} />
           ))}
