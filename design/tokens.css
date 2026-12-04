@@ -13,10 +13,10 @@
   --color-on-accent: #FFFFFF;
   --color-error: #FF8A8A;
 
-  /* Type families */
-  --font-sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-  --font-condensed: 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', sans-serif;
+  /* Type families. The var() names are set by next/font in app/fonts.ts. */
+  --font-sans: var(--font-inter-tight), 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-condensed: var(--font-barlow-condensed), 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', sans-serif;
 
   /* Type scale */
   --text-hero-home: clamp(56px, 13.5vw, 208px);  /* "Hello, I'm Justin." */

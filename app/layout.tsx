@@ -1,0 +1,28 @@
+import type { Metadata, Viewport } from "next";
+import { barlowCondensed, interTight, jetbrainsMono } from "./fonts";
+import "../design/tokens.css";
+import "../design/base.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://justinlbannister.com"),
+  title: {
+    default: "Justin L. Bannister · Digital Consultant",
+    template: "%s · Justin L. Bannister",
+  },
+  description:
+    "I help business owners and agencies plan, build and look after websites that solve real problems.",
+  icons: { icon: "/brand/JSTN-Monogram-On-Dark.svg" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0A0A0A",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const fontVars = [interTight.variable, barlowCondensed.variable, jetbrainsMono.variable].join(" ");
+  return (
+    <html lang="en" className={fontVars}>
+      <body>{children}</body>
+    </html>
+  );
+}
