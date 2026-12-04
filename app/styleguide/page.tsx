@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Button from "@/components/Button/Button";
-import Monogram from "@/components/Monogram/Monogram";
-import Stop from "@/components/Stop/Stop";
-import { TagList } from "@/components/Tag/Tag";
-import TextLink from "@/components/Text-Link/Text-Link";
-import ToggleGroup from "@/components/Toggle-Group/Toggle-Group";
-import Wordmark from "@/components/Wordmark/Wordmark";
-import "./styleguide.css";
+import Button from "@/components/atoms/Button/Button";
+import Monogram from "@/components/molecules/Monogram/Monogram";
+import Stop from "@/components/atoms/Stop/Stop";
+import { TagList } from "@/components/atoms/Tag/Tag";
+import TextLink from "@/components/atoms/Text-Link/Text-Link";
+import ToggleGroup from "@/components/molecules/Toggle-Group/Toggle-Group";
+import Wordmark from "@/components/molecules/Wordmark/Wordmark";
+import "./styleguide.scss";
 
 export const metadata: Metadata = {
   title: "Styleguide",

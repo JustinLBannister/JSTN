@@ -1,0 +1,83 @@
+@use "abstracts" as *;
+
+// Button. Primary (default) wipes to crimson on hover and focus; the arrow is always visible.
+// Component tokens: variants only change these, never the rules below.
+.button {
+  --button-bg: var(--color-fg);
+  --button-fg: var(--color-bg);
+  --button-wipe: var(--color-accent);
+  --button-fg-active: var(--color-on-accent);
+  --button-height: var(--control);
+  --button-pad: 24px;
+  --button-gap: 12px;
+
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--button-gap);
+  min-height: var(--button-height);
+  padding: 0 var(--button-pad);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  @include label(var(--text-control));
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  @include motion(color var(--dur-base) ease, border-color var(--dur-base) ease);
+
+  // The wipe layer.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--button-wipe);
+    transform: scaleX(0);
+    transform-origin: left;
+    @include motion(transform var(--dur-wipe) var(--ease));
+  }
+
+  &__label,
+  &__arrow {
+    position: relative;
+  }
+
+  &__arrow {
+    width: 18px;
+    height: 18px;
+    @include motion(transform var(--dur-base) ease);
+  }
+
+  @include hover-focus {
+    color: var(--button-fg-active);
+
+    &::before { transform: scaleX(1); }
+    .button__arrow { transform: translateX(3px); }
+  }
+
+  &--outline {
+    --button-bg: transparent;
+    --button-fg: var(--color-fg);
+    --button-border: var(--color-line-strong);
+
+    border: var(--hairline) solid var(--button-border);
+
+    @include hover-focus {
+      --button-border: var(--color-accent);
+    }
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+
+  &--sm {
+    --button-height: var(--tap);
+    --button-pad: 20px;
+    --button-gap: 10px;
+  }
+}

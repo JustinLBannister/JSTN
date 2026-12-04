@@ -1,0 +1,10 @@
+// Minimal reset.
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, figure, blockquote { margin: 0; }

@@ -1,0 +1,5 @@
+// Visible keyboard focus everywhere. Never remove without a replacement.
+:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 2px;
+}

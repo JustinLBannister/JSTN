@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { barlowCondensed, interTight, jetbrainsMono } from "./fonts";
-import "../design/tokens.css";
-import "../design/base.css";
+import "../styles/main.scss";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://justinlbannister.com"),

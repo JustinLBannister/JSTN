@@ -3,7 +3,7 @@
 Work through these in order. Finish and review each step before the next.
 
 1. **Decisions.** Get answers to `Open-Questions.md`, at least the framework and the forms question.
-2. **Scaffold.** Front-end project, fonts, `design/tokens.css`, `design/base.css`.
+2. **Scaffold.** Front-end project, fonts, `styles/tokens/`, `styles/base/` (originally `design/tokens.css` and `design/base.css`).
 3. **Brand.** Wordmark, Monogram, Stop.
 4. **Controls.** Button, Text-Link, Tag, Toggle-Group. Start from `reference/exemplars/button.css`.
 5. **Global chrome.** Site-Header, Main-Nav, Nav-Dropdown, Menu-Toggle, Mobile-Menu, Progress-Ruler, Page-Strip, Footer-Wordmark, Site-Footer. Exemplars cover the nav, menu and ruler.

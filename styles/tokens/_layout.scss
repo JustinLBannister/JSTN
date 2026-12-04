@@ -1,0 +1,12 @@
+// Spacing, grid, shape and touch-target sizes.
+:root {
+  --space-page: clamp(20px, 4vw, 48px);  /* side padding */
+  --space-section: 72px;                 /* between sections, desktop */
+  --space-section-sm: 56px;              /* between sections, mobile */
+  --space-gap: 24px;
+  --grid-size: 40px;
+  --hairline: 1px;
+  --radius: 0;                           /* square corners everywhere */
+  --tap: 44px;                           /* minimum touch target */
+  --control: 52px;                       /* buttons and inputs */
+}

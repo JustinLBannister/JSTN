@@ -1,0 +1,17 @@
+@use "abstracts" as *;
+
+// Stop: the crimson square. Without a size modifier it scales with the font size.
+.stop {
+  --stop-size: 0.15em;
+  --stop-color: var(--color-accent);
+
+  display: block;
+  flex: none;
+  width: var(--stop-size);
+  height: var(--stop-size);
+  background: var(--stop-color);
+
+  &--sm { --stop-size: 8px; }
+  &--md { --stop-size: 20px; }
+  &--lg { --stop-size: 48px; }
+}

@@ -1,0 +1,23 @@
+@use "abstracts" as *;
+
+// Tag: bordered mono label for clients, skills and inclusions.
+.tag {
+  --tag-border: var(--color-line);
+  --tag-bg: var(--color-bg);
+
+  display: inline-block;
+  padding: 6px 10px;
+  border: var(--hairline) solid var(--tag-border);
+  background: var(--tag-bg);
+  @include label;
+}
+
+// A plain list of tags.
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

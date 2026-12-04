@@ -1,0 +1,36 @@
+@use "abstracts" as *;
+
+// Text-Link: small mono link. Default is underlined; --back leads with an arrow.
+.text-link {
+  --text-link-fg: var(--color-fg);
+  --text-link-fg-active: var(--color-muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  @include tap-target;
+  color: var(--text-link-fg);
+  @include label(13px);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  @include motion(color var(--dur-fast) ease);
+
+  @include hover-focus {
+    color: var(--text-link-fg-active);
+  }
+
+  &__arrow {
+    width: 16px;
+    height: 16px;
+    @include motion(transform var(--dur-base) var(--ease));
+  }
+
+  &--back {
+    font-size: var(--text-label);
+    text-decoration: none;
+
+    @include hover-focus {
+      .text-link__arrow { transform: translateX(-3px); }
+    }
+  }
+}

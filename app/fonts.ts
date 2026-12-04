@@ -1,6 +1,6 @@
 import { Barlow_Condensed, Inter_Tight, JetBrains_Mono } from "next/font/google";
 
-// Weights from design/base.css. The CSS variables feed --font-* in design/tokens.css.
+// Weights from styles/base/_base.scss. The CSS variables feed --font-* in styles/tokens/_typography.scss.
 export const interTight = Inter_Tight({
   subsets: ["latin"],
   weight: ["400", "500", "600"],

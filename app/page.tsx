@@ -1,4 +1,4 @@
-import styles from "./page.module.css";
+import styles from "./page.module.scss";
 
 // Temporary scaffold page. The real homepage (docs/Pages.md, "Home") comes in step 8.
 export default function Home() {

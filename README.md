@@ -1,6 +1,6 @@
 # JSTN
 
-Rebuild of [justinlbannister.com](https://justinlbannister.com): a Next.js front end (App Router, TypeScript, plain CSS) reading content from headless WordPress on WP Engine through WPGraphQL.
+Rebuild of [justinlbannister.com](https://justinlbannister.com): a Next.js front end (App Router, TypeScript, Sass with BEM, atomic design) reading content from headless WordPress on WP Engine through WPGraphQL.
 
 ## Start here
 
@@ -25,9 +25,13 @@ npm run dev                  # http://localhost:3000
 
 | Path | What it is |
 |---|---|
-| `app/` | Next.js routes and layout. Fonts load in `app/fonts.ts`. |
+| `app/` | Next.js routes and layout (the "pages" tier). Fonts load in `app/fonts.ts`. `/styleguide` previews components. |
+| `components/atoms/` | Smallest pieces: Stop, Button, Text-Link, Tag, Icon |
+| `components/molecules/` | Atoms combined: Wordmark, Monogram, Toggle-Group |
+| `components/organisms/` | Full UI sections: header, nav, footer, forms (coming next) |
+| `components/templates/` | Page layouts that arrange organisms |
+| `styles/` | `main.scss` entry, `tokens/`, `base/`, `abstracts/` (mixins, breakpoints) |
 | `lib/wordpress.ts` | Small WPGraphQL client, used from step 10 of the build order |
-| `design/` | `tokens.css` and `base.css`, imported once in `app/layout.tsx` |
 | `public/` | Logos and the portrait served by the site |
 | `reference/`, `assets/`, `docs/` | The design handoff. Reference only; not served. |
 

@@ -1,0 +1,7 @@
+// Design tokens, one partial per category. All are CSS custom properties so themes
+// can swap them at runtime. Components map them to component tokens (--button-bg etc.).
+@forward "color";
+@forward "typography";
+@forward "layout";
+@forward "motion";
+@forward "themes";

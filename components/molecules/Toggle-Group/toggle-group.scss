@@ -1,0 +1,37 @@
+@use "abstracts" as *;
+
+// Toggle-Group: a row of single-choice buttons with aria-pressed.
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  &__option {
+    --option-border: var(--color-line-strong);
+    --option-bg: var(--color-bg);
+    --option-fg: var(--color-fg);
+
+    display: inline-flex;
+    align-items: center;
+    @include tap-target;
+    padding: 0 16px;
+    border: var(--hairline) solid var(--option-border);
+    border-radius: var(--radius);
+    background: var(--option-bg);
+    color: var(--option-fg);
+    @include label(13px);
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    @include motion(border-color var(--dur-fast) ease, background-color var(--dur-fast) ease);
+
+    @include hover-focus {
+      --option-border: var(--color-fg);
+    }
+
+    &[aria-pressed="true"] {
+      --option-border: var(--color-fg);
+      --option-bg: var(--color-fg);
+      --option-fg: var(--color-bg);
+    }
+  }
+}

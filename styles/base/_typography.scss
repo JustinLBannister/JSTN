@@ -1,0 +1,8 @@
+@use "../abstracts" as *;
+
+// Shared text utilities.
+.label {
+  @include label;
+
+  &--muted { color: var(--color-muted); }
+}

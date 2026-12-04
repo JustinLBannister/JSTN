@@ -1,0 +1,10 @@
+// Global entry, imported once in app/layout.tsx.
+//
+// styles/
+//   abstracts/  Sass-only helpers (breakpoints, mixins). No CSS output.
+//   tokens/     Design tokens as CSS custom properties, one partial per category.
+//   base/       Reset, page ground, focus, shared text utilities.
+//
+// Component styles live beside each component (components/<tier>/<Name>/<block>.scss).
+@use "tokens";
+@use "base";

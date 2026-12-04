@@ -1,0 +1,12 @@
+// Easing and durations. Durations drop to 0s under reduced motion.
+:root {
+  --ease: cubic-bezier(0.6, 0, 0.2, 1);
+  --dur-press: 0.15s;
+  --dur-fast: 0.2s;
+  --dur-base: 0.3s;
+  --dur-wipe: 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-press: 0s; --dur-fast: 0s; --dur-base: 0s; --dur-wipe: 0s; }
+}

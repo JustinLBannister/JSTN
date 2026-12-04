@@ -1,0 +1,46 @@
+// Interaction states, Material-style: one place defines what "hover" means.
+// Hover always applies on keyboard focus too (CLAUDE.md accessibility rules).
+@mixin hover-focus {
+  &:hover,
+  &:focus-visible {
+    @content;
+  }
+}
+
+// Pressed state for touch rows and buttons.
+@mixin pressed {
+  &:active {
+    @content;
+  }
+}
+
+// Transitions that honour reduced motion. Durations are tokens, which drop to 0s
+// under prefers-reduced-motion; this also removes transform movement outright.
+@mixin motion($props...) {
+  transition: $props;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Mono uppercase label: the type style behind tags, controls and metadata.
+@mixin label($size: var(--text-label)) {
+  font-family: var(--font-mono);
+  font-size: $size;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+// Minimum touch target.
+@mixin tap-target {
+  min-height: var(--tap);
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

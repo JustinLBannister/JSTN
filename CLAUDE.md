@@ -6,17 +6,21 @@ This folder is the design handoff. Read it before writing code.
 ## Stack
 
 - **CMS:** WordPress, headless. Content is edited in WordPress and read over its API.
-- **Front end (ASSUMED, confirm with Justin before scaffolding):** Next.js (App Router, TypeScript), fetching from WordPress with WPGraphQL. Custom fields via ACF.
-- **Styling:** plain CSS. No Tailwind, no CSS-in-JS, no inline styles.
+- **Front end:** Next.js (App Router, TypeScript), fetching from WordPress with WPGraphQL. Custom fields via ACF.
+- **Styling:** Sass (SCSS). No Tailwind, no CSS-in-JS, no inline styles. (Justin chose Sass over the handoff's plain CSS on 2026-12-04.)
 
-If Justin picks a different front end (Astro, Nuxt, SvelteKit), everything in `design/`, `docs/` and `reference/` still applies. Only the scaffolding changes.
+Front end confirmed by Justin: Next.js (App Router), headless WordPress hosted on WP Engine.
 
 ## Conventions
 
 - **BEM** class names: `block__element--modifier`, lowercase, hyphenated. Block names are listed in `docs/Components.md`.
 - **Mobile-first CSS.** Base rules target a 390px phone; widen with `min-width` media queries.
-- **External stylesheets**, one file per component, named after its block (`site-header.css`).
-- **Tokens only.** Colors, type, spacing and motion come from `design/tokens.css` custom properties. Do not hard-code hex values.
+- **One SCSS file per component**, beside it and named after its block (`components/organisms/Site-Header/site-header.scss`), imported by the component's `.tsx`. Each starts with `@use "abstracts" as *;`.
+- **Atomic design.** Components sit in `components/atoms`, `molecules`, `organisms` and `templates`; Next.js routes in `app/` are the pages. An atom has no child components; a molecule combines atoms; an organism is a full section of the UI (header, footer, form).
+- **Three token tiers (Material-style).** Reference values live only in `styles/tokens/` (one partial per category). System tokens there are roles (`--color-bg`, `--text-label`). Each component declares its own component tokens at the top of its block (`--button-bg: var(--color-fg)`), and modifiers change only those tokens. Tokens stay CSS custom properties so the Paper theme can swap them at runtime.
+- **Tokens only.** Colors, type, spacing and motion come from the tokens. Do not hard-code hex values.
+- **Sass helpers, not ad-hoc rules.** Use the mixins in `styles/abstracts/`: `mq(sm|md|lg)` for breakpoints, `hover-focus` for hover states (always shared with focus), `pressed`, `motion(...)` for transitions, `label(...)` for mono labels, `tap-target`.
+- **Nest with `&`** for elements and modifiers (`&__arrow`, `&--outline`), no deeper than one block. Never nest a second block inside another.
 - **Semantic HTML.** Real `<button>`, `<a>`, `<nav>`, `<label for>`. One `<h1>` per page.
 - **Simple over clever.** Prefer straightforward solutions to abstractions.
 - **Naming:** project, repo and component file names are Title-Case hyphenated (`Site-Header`, `JSTN-Site`). BEM blocks stay lowercase.
@@ -33,8 +37,11 @@ If Justin picks a different front end (Astro, Nuxt, SvelteKit), everything in `d
 
 | Path | What it is |
 |---|---|
-| `design/tokens.css` | All design tokens, plus the optional Paper theme |
-| `design/base.css` | Page ground, grid, type defaults |
+| `styles/tokens/` | All design tokens, one partial per category, plus the optional Paper theme |
+| `styles/base/` | Reset, page ground, focus, shared text styles |
+| `styles/abstracts/` | Sass breakpoints and mixins (no CSS output) |
+| `components/` | Atomic tiers: `atoms/`, `molecules/`, `organisms/`, `templates/` |
+| `app/styleguide` | Unlinked preview of every built component |
 | `docs/Components.md` | The 48 components: BEM block, elements, states, where used |
 | `docs/Pages.md` | Each page template: components in order, with notes on copy |
 | `docs/Content-Model.md` | WordPress post types and fields that feed the components |
