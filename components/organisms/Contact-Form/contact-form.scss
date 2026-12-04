@@ -1,0 +1,36 @@
+@use "abstracts" as *;
+
+// Contact-Form: fields stacked 24px apart; the submit runs full width on phones.
+.jstn-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  // Same label line as Field, for the package group (a group has no <label>).
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    @include label;
+  }
+
+  &__flag {
+    color: var(--color-muted);
+  }
+
+  &__submit {
+    display: flex;
+    flex-direction: column;
+
+    @include mq(sm) {
+      flex-direction: row;
+    }
+  }
+}

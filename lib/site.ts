@@ -42,6 +42,9 @@ export const settings = {
   experience: "15+ years",
   city: "Atlanta",
   timeZone: "America/New_York",
+  email: "JustinLBannister@gmail.com",
   phone: "404-326-4694",
+  replyTime: "Within 24 hours",
   linkedinUrl: "https://www.linkedin.com/in/justin-l-bannister/",
+  linkedinHandle: "justin-l-bannister",
 };

@@ -1,17 +1,44 @@
 @use "abstracts" as *;
 
 // Site-Footer: name and role on the left, LinkedIn on the right.
+// Phones stack name over role (no dash); from sm they share a line.
 .jstn-site-footer {
   --site-footer-line: var(--color-line);
 
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 8px 32px;
-  padding: 16px var(--space-page);
+  gap: 16px;
+  padding: 14px var(--space-page);
   border-top: var(--hairline) solid var(--site-footer-line);
-  font-size: var(--text-body);
+  font-size: var(--text-body-sm);
+
+  @include mq(sm) {
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding: 16px var(--space-page);
+    font-size: var(--text-body);
+  }
+
+  &__credit {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+
+    @include mq(sm) {
+      flex-direction: row;
+      gap: 0.3em;
+    }
+  }
+
+  &__dash {
+    display: none;
+
+    @include mq(sm) {
+      display: inline;
+    }
+  }
 
   &__name {
     font-weight: var(--weight-medium);

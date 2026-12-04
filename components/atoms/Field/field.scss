@@ -1,0 +1,60 @@
+@use "abstracts" as *;
+
+// Field: mono label line (label left, Required/Optional right) over a 52px control.
+// --invalid adds the error border and __error line.
+.jstn-field {
+  --field-border: var(--color-line-strong);
+  --field-border-active: var(--color-fg);
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &--invalid {
+    --field-border: var(--color-error);
+    --field-border-active: var(--color-error);
+  }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    @include label;
+  }
+
+  &__flag {
+    color: var(--color-muted);
+  }
+
+  &__control {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    border: var(--hairline) solid var(--field-border);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-lg);
+    @include motion(border-color var(--dur-fast) ease);
+
+    &::placeholder {
+      color: var(--color-muted);
+    }
+
+    @include hover-focus {
+      border-color: var(--field-border-active);
+    }
+  }
+
+  &--textarea &__control {
+    resize: vertical;
+    line-height: 1.4;
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--color-error);
+    @include label;
+  }
+}
