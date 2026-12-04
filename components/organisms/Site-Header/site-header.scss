@@ -64,4 +64,17 @@
       display: inline-flex;
     }
   }
+
+  // During the wordmark intro the tagline waits, so the JUSTIN letters have room; it fades in with the stop.
+  &--intro &__tagline {
+    animation: site-header-tagline-in 0.7s ease 2.5s both;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes site-header-tagline-in {
+  from { opacity: 0; }
 }

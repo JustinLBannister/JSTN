@@ -18,6 +18,9 @@ const MENU_ID = "jstn-mobile-menu";
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  // The wordmark intro plays once, when the site is first loaded on the homepage. The header stays mounted
+  // across client navigation, so returning home later does not replay it.
+  const [intro] = useState(() => pathname === "/");
 
   // Close the menu on navigation.
   useEffect(() => setMenuOpen(false), [pathname]);
@@ -49,11 +52,15 @@ export default function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className={["jstn-site-header", menuOpen && "jstn-site-header--menu-open"].filter(Boolean).join(" ")}>
+    <header
+      className={["jstn-site-header", menuOpen && "jstn-site-header--menu-open", intro && "jstn-site-header--intro"]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <div className="jstn-site-header__bar">
         <div className="jstn-site-header__brand-group">
           <Link className="jstn-site-header__brand" href="/" aria-label="JSTN home">
-            <Wordmark size="sm" />
+            <Wordmark size="sm" intro={intro} />
           </Link>
           <p className="jstn-site-header__tagline">
             {settings.name} / {settings.role}

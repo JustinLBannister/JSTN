@@ -5,6 +5,7 @@
   --wordmark-size: 120px;
   --wordmark-gap: 0.042em;
   --wordmark-fg: var(--color-fg);
+  --wordmark-intro-width: 2.06em; // measured width of the finished "JSTN" + stop in Barlow Condensed 600
 
   display: inline-flex;
   align-items: baseline;
@@ -22,4 +23,46 @@
   }
 
   &--on-light { --wordmark-fg: var(--color-bg); }
+
+  // Intro. The block keeps its final JSTN width so the header does not shift; the ghosts overflow to the right
+  // until they collapse. Reduced motion skips straight to the end state.
+  &--intro {
+    width: var(--wordmark-intro-width);
+    white-space: nowrap;
+  }
+
+  &__ghost {
+    display: inline-block;
+    overflow: hidden;
+    max-width: 1em;
+    vertical-align: bottom;
+  }
+
+  &--intro &__ghost {
+    animation:
+      wordmark-ghost-fade 0.7s ease 1.4s forwards,
+      wordmark-ghost-close 0.4s var(--ease) 2.1s forwards;
+  }
+
+  &--intro .jstn-wordmark__stop {
+    animation: wordmark-stop-in 0.7s ease 2.5s both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &--intro &__ghost { display: none; }
+
+    &--intro .jstn-wordmark__stop { animation: none; }
+  }
+}
+
+@keyframes wordmark-ghost-fade {
+  to { opacity: 0; }
+}
+
+@keyframes wordmark-ghost-close {
+  to { max-width: 0; }
+}
+
+@keyframes wordmark-stop-in {
+  from { opacity: 0; }
 }
