@@ -20,9 +20,9 @@ export type Offer = {
 };
 
 export const servicesPage = {
-  note: "Consults and hourly work · $75 – $125 / hr",
+  note: "Consults and hourly work · $125 / hr",
   specs: [
-    { key: "Hourly rate", value: "$75 – $125 / hr" },
+    { key: "Hourly rate", value: "$125 / hr" },
     { key: "Initial consult", value: "$125" },
     { key: "Hosting", value: "$199 / month" },
     { key: "Out of scope", value: "$125 / hr flat" },
@@ -128,7 +128,7 @@ export const offers: Offer[] = [
   },
   {
     title: "Hourly",
-    price: "$75 – $125 / hr",
+    price: "$125 / hr",
     description: "Consults and one-off work, billed by the hour as needs come up.",
   },
 ];
