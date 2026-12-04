@@ -108,7 +108,7 @@ export default function Styleguide() {
           ]}
         />
         <StatusChips
-          grid
+          layout="grid"
           chips={[
             { tag: "Availability", value: settings.availability },
             { tag: "Local time", city: settings.city, timeZone: settings.timeZone },

@@ -8,6 +8,8 @@ export type ServicePackage = {
   slug: string;
   title: string;
   priceTier: string;
+  /** One line for the homepage Package-Card. Falls back to description. */
+  shortDescription?: string;
   description: string;
   inclusions: string[];
 };
@@ -38,6 +40,7 @@ export const packages: ServicePackage[] = [
     slug: "basic-website",
     title: "Basic website",
     priceTier: "$ – $$",
+    shortDescription: "A responsive WordPress site of 5–25 pages with analytics, forms and DNS setup.",
     description:
       "A WordPress site that works on every screen, set up with the essentials and ready to go on one production environment.",
     inclusions: [

@@ -1,0 +1,64 @@
+@use "abstracts" as *;
+
+// Readout-Panel: "System readout" box beside the homepage statement.
+.jstn-readout-panel {
+  --readout-panel-line: var(--color-line);
+  --readout-panel-pad: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: var(--readout-panel-pad);
+  border: var(--hairline) solid var(--readout-panel-line);
+  background: var(--color-bg);
+  @include label(13px);
+  letter-spacing: 0.06em;
+
+  @include mq(sm) {
+    --readout-panel-pad: 24px;
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border-bottom: var(--hairline) solid var(--readout-panel-line);
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px 0;
+    border-top: var(--hairline) solid var(--readout-panel-line);
+  }
+
+  &__key {
+    color: var(--color-muted);
+  }
+
+  &__value {
+    margin: 0;
+    text-align: right;
+  }
+}

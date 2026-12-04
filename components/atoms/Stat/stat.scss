@@ -1,0 +1,46 @@
+@use "abstracts" as *;
+
+// Stat: a result figure. Stat-List lays three out in a row from md.
+.jstn-stat {
+  --stat-line: var(--color-line);
+  --stat-size: var(--text-stat-sm);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: var(--hairline) solid var(--stat-line);
+
+  @include mq(sm) {
+    --stat-size: var(--text-stat);
+  }
+
+  &__number {
+    margin: 0;
+    font-size: var(--stat-size);
+    font-weight: var(--weight-medium);
+    line-height: 0.95;
+    letter-spacing: var(--tracking-hero);
+  }
+
+  &__label {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-body);
+    line-height: 1.45;
+  }
+}
+
+.jstn-stat-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}

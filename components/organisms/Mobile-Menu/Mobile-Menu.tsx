@@ -90,7 +90,7 @@ export default function MobileMenu({ id, open, items, onNavigate }: MobileMenuPr
 
       <div className="jstn-mobile-menu__bottom">
         <StatusChips
-          grid
+          layout="grid"
           chips={[
             { tag: "Availability", value: settings.availability },
             { tag: "Local time", city: settings.city, timeZone: settings.timeZone },

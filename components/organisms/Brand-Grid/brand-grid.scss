@@ -1,0 +1,98 @@
+@use "abstracts" as *;
+
+// Brand-Grid: "Worked with" brand names as text tiles.
+// --by-category: a row per category (label, then up to four tiles). --a-to-z: one grid.
+// Phones put the category label above its tiles, two tiles across.
+.jstn-brand-grid {
+  --brand-grid-line: var(--color-line);
+  --brand-grid-cols: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  @include mq(sm) {
+    --brand-grid-cols: 4;
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 24px;
+  }
+
+  &__count {
+    margin: 0;
+    color: var(--color-muted);
+    @include label;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border-bottom: var(--hairline) solid var(--brand-grid-line);
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(var(--brand-grid-cols), minmax(0, 1fr));
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    border-top: var(--hairline) solid var(--brand-grid-line);
+
+    @include mq(sm) {
+      grid-template-columns: minmax(0, 1.3fr) repeat(var(--brand-grid-cols), minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  &__category {
+    grid-column: 1 / -1;
+    color: var(--color-muted);
+    @include label;
+
+    @include mq(sm) {
+      grid-column: auto;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(var(--brand-grid-cols), minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include mq(sm) {
+      gap: 12px;
+    }
+
+    // Five across fits 20 brands in even rows.
+    @include mq(lg) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  &__tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    margin: 0;
+    padding: 8px 12px;
+    border: var(--hairline) solid var(--brand-grid-line);
+    background: var(--color-bg);
+    color: var(--color-muted);
+    font-family: var(--font-condensed);
+    font-size: 18px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+}

@@ -1,7 +1,27 @@
 @use "abstracts" as *;
 
 // Status-Chips: tag + value pairs (role, availability, experience, local time).
-// Homepage: one row with a bottom rule. --grid: 2 by 2 (mobile menu, mobile homepage).
+// Default: one row with a bottom rule. --grid: 2 by 2 (mobile menu). --responsive: grid on phones, row from sm (homepage).
+
+// The 2 by 2 layout, shared by --grid and --responsive.
+@mixin status-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  padding: 0;
+  border-bottom: 0;
+
+  .jstn-status-chips__chip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .jstn-status-chips__value {
+    font-size: 19px;
+  }
+}
+
 .jstn-status-chips {
   --status-chips-line: var(--color-line);
 
@@ -37,20 +57,28 @@
   }
 
   &--grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 20px;
-    padding: 0;
-    border-bottom: 0;
+    @include status-chips-grid;
   }
 
-  &--grid &__chip {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
+  // Homepage: 2 by 2 on phones, one row from sm.
+  &--responsive {
+    @include status-chips-grid;
 
-  &--grid &__value {
-    font-size: 19px;
+    @include mq(sm) {
+      display: flex;
+      gap: 10px 40px;
+      padding: 12px 0;
+      border-bottom: var(--hairline) solid var(--status-chips-line);
+
+      .jstn-status-chips__chip {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .jstn-status-chips__value {
+        font-size: 20px;
+      }
+    }
   }
 }
