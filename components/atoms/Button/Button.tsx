@@ -17,10 +17,10 @@ export default function Button(props: AsLink | AsButton) {
   const { children, variant = "primary", block, size, className } = props;
   const arrow = props.arrow ?? variant === "primary";
   const classes = [
-    "button",
-    `button--${variant}`,
-    block && "button--block",
-    size && `button--${size}`,
+    "jstn-button",
+    `jstn-button--${variant}`,
+    block && "jstn-button--block",
+    size && `jstn-button--${size}`,
     className,
   ]
     .filter(Boolean)
@@ -28,8 +28,8 @@ export default function Button(props: AsLink | AsButton) {
 
   const inner = (
     <>
-      <span className="button__label">{children}</span>
-      {arrow && <Arrow className="button__arrow" />}
+      <span className="jstn-button__label">{children}</span>
+      {arrow && <Arrow className="jstn-button__arrow" />}
     </>
   );
 

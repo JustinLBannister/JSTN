@@ -1,7 +1,7 @@
 @use "../abstracts" as *;
 
 // Shared text utilities.
-.label {
+.jstn-label {
   @include label;
 
   &--muted { color: var(--color-muted); }

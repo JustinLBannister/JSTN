@@ -1,7 +1,7 @@
 @use "abstracts" as *;
 
 // Stop: the crimson square. Without a size modifier it scales with the font size.
-.stop {
+.jstn-stop {
   --stop-size: 0.15em;
   --stop-color: var(--color-accent);
 

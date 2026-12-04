@@ -1,7 +1,7 @@
 @use "abstracts" as *;
 
 // Toggle-Group: a row of single-choice buttons with aria-pressed.
-.toggle-group {
+.jstn-toggle-group {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

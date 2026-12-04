@@ -2,7 +2,7 @@
 
 // Button. Primary (default) wipes to crimson on hover and focus; the arrow is always visible.
 // Component tokens: variants only change these, never the rules below.
-.button {
+.jstn-button {
   --button-bg: var(--color-fg);
   --button-fg: var(--color-bg);
   --button-wipe: var(--color-accent);
@@ -55,7 +55,7 @@
     color: var(--button-fg-active);
 
     &::before { transform: scaleX(1); }
-    .button__arrow { transform: translateX(3px); }
+    .jstn-button__arrow { transform: translateX(3px); }
   }
 
   &--outline {

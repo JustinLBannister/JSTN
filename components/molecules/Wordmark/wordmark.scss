@@ -1,7 +1,7 @@
 @use "abstracts" as *;
 
 // Wordmark: typeset JSTN with the stop on the baseline. The stop scales with font size.
-.wordmark {
+.jstn-wordmark {
   --wordmark-size: 120px;
   --wordmark-gap: 0.042em;
   --wordmark-fg: var(--color-fg);

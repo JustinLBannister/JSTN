@@ -20,12 +20,12 @@ export default function ToggleGroup({ label, options, value, defaultValue, onCha
   const current = value ?? own;
 
   return (
-    <div className="toggle-group" role="group" aria-label={label}>
+    <div className="jstn-toggle-group" role="group" aria-label={label}>
       {options.map((option) => (
         <button
           key={option.value}
           type="button"
-          className="toggle-group__option"
+          className="jstn-toggle-group__option"
           aria-pressed={current === option.value}
           onClick={() => {
             setOwn(option.value);

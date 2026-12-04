@@ -1,24 +1,24 @@
 // Internal preview of built components. Not linked from the site.
-.styleguide {
+.jstn-styleguide {
   display: flex;
   flex-direction: column;
   gap: var(--space-section-sm);
   padding: var(--space-section-sm) var(--space-page);
 }
-.styleguide__section {
+.jstn-styleguide__section {
   display: flex;
   flex-direction: column;
   gap: var(--space-gap);
   padding-top: var(--space-gap);
   border-top: var(--hairline) solid var(--color-line);
 }
-.styleguide__row {
+.jstn-styleguide__row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 32px;
 }
-.styleguide__light {
+.jstn-styleguide__light {
   padding: 32px;
   background: var(--color-fg);
 }

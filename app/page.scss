@@ -1,12 +1,12 @@
 // Temporary: removed when the homepage is built.
-.scaffold {
+.jstn-scaffold {
   display: flex;
   flex-direction: column;
   gap: var(--space-gap);
   padding: var(--space-section-sm) var(--space-page);
 }
 
-.scaffold__title {
+.jstn-scaffold__title {
   font-family: var(--font-sans);
   font-size: var(--text-hero-home);
   font-weight: var(--weight-semibold);
@@ -14,6 +14,6 @@
   line-height: 0.9;
 }
 
-.scaffold__stop {
+.jstn-scaffold__stop {
   color: var(--color-accent);
 }

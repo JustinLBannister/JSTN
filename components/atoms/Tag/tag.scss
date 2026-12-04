@@ -1,7 +1,7 @@
 @use "abstracts" as *;
 
 // Tag: bordered mono label for clients, skills and inclusions.
-.tag {
+.jstn-tag {
   --tag-border: var(--color-line);
   --tag-bg: var(--color-bg);
 
@@ -13,7 +13,7 @@
 }
 
 // A plain list of tags.
-.tag-list {
+.jstn-tag-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

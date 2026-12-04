@@ -1,7 +1,7 @@
 @use "abstracts" as *;
 
 // Text-Link: small mono link. Default is underlined; --back leads with an arrow.
-.text-link {
+.jstn-text-link {
   --text-link-fg: var(--color-fg);
   --text-link-fg-active: var(--color-muted);
 
@@ -30,7 +30,7 @@
     text-decoration: none;
 
     @include hover-focus {
-      .text-link__arrow { transform: translateX(-3px); }
+      .jstn-text-link__arrow { transform: translateX(-3px); }
     }
   }
 }

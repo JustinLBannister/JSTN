@@ -14,8 +14,9 @@ Front end confirmed by Justin: Next.js (App Router), headless WordPress hosted o
 ## Conventions
 
 - **BEM** class names: `block__element--modifier`, lowercase, hyphenated. Block names are listed in `docs/Components.md`.
+- **`jstn-` prefix on every class**, blocks and utilities alike: `jstn-button`, `jstn-button__arrow`, `jstn-button--outline`, `jstn-label`. The prefix takes a single hyphen; `--` stays reserved for modifiers. (Justin's rule, 2026-12-04.)
 - **Mobile-first CSS.** Base rules target a 390px phone; widen with `min-width` media queries.
-- **One SCSS file per component**, beside it and named after its block (`components/organisms/Site-Header/site-header.scss`), imported by the component's `.tsx`. Each starts with `@use "abstracts" as *;`.
+- **One SCSS file per component**, beside it and named after its block (`components/organisms/Site-Header/site-header.scss`, block `.jstn-site-header`), imported by the component's `.tsx`. Each starts with `@use "abstracts" as *;`.
 - **Atomic design.** Components sit in `components/atoms`, `molecules`, `organisms` and `templates`; Next.js routes in `app/` are the pages. An atom has no child components; a molecule combines atoms; an organism is a full section of the UI (header, footer, form).
 - **Three token tiers (Material-style).** Reference values live only in `styles/tokens/` (one partial per category). System tokens there are roles (`--color-bg`, `--text-label`). Each component declares its own component tokens at the top of its block (`--button-bg: var(--color-fg)`), and modifiers change only those tokens. Tokens stay CSS custom properties so the Paper theme can swap them at runtime.
 - **Tokens only.** Colors, type, spacing and motion come from the tokens. Do not hard-code hex values.
