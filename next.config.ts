@@ -9,10 +9,12 @@ const nextConfig: NextConfig = {
     loadPaths: [path.join(process.cwd(), "styles")],
   },
   images: {
-    // Allow images from the WordPress media library once WORDPRESS_URL is set.
-    remotePatterns: wordpressUrl
-      ? [{ protocol: "https", hostname: new URL(wordpressUrl).hostname }]
-      : [],
+    remotePatterns: [
+      // The current site's media library, where the project screenshots live today.
+      { protocol: "https", hostname: "justinlbannister.com", pathname: "/wp-content/uploads/**" },
+      // The headless WordPress media library, once WORDPRESS_URL is set.
+      ...(wordpressUrl ? [{ protocol: "https" as const, hostname: new URL(wordpressUrl).hostname }] : []),
+    ],
   },
 };
 

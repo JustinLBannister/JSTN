@@ -135,7 +135,7 @@ export default function Styleguide() {
       </Section>
 
       <Section index="05" title="Gallery" note="--cols-4" gap="lg">
-        <Gallery layout="tall" shots={[{ label: "App home" }, { label: "Products" }, { label: "Contour TV" }, { label: "Contour TV · two" }]} />
+        <Gallery name="Discover Cox App" layout="tall" shots={[{ label: "App home" }, { label: "Products" }, { label: "Contour TV" }, { label: "Contour TV · two" }]} />
       </Section>
 
       <CtaBand />

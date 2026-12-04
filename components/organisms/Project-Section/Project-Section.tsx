@@ -25,7 +25,7 @@ export default function ProjectSection({ part, index }: ProjectSectionProps) {
         </h2>
         <p className="jstn-project-section__summary">{part.summary}</p>
       </div>
-      <Gallery layout={part.layout} shots={part.shots} />
+      <Gallery layout={part.layout} shots={part.shots} name={part.title} />
     </section>
   );
 }

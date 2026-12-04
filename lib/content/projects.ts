@@ -3,7 +3,10 @@ import type { Spec } from "@/components/molecules/Spec-Row/Spec-Row";
 // Projects. Static until step 10, when the Project post type in WordPress feeds this.
 // Projects 03 and 04 in the design (Fieldnote Health, Copperline Coffee) are invented placeholders and are not shipped.
 
-export type GalleryShot = { label: string };
+/** Screenshots on the current site's media library. Step 10 swaps these for the Project gallery field. */
+const uploads = "https://justinlbannister.com/wp-content/uploads/2020/07";
+
+export type GalleryShot = { label: string; src?: string };
 
 export type ProjectPart = {
   title: string;
@@ -58,25 +61,30 @@ export const projects: Project[] = [
             "An in-store iPad remote for the Retail 3.0 store experience, covering resting, products, HomeLife overview and demo screens.",
           layout: "wide",
           shots: [
-            { label: "Resting" },
-            { label: "Products" },
-            { label: "HomeLife overview" },
-            { label: "HomeLife demo · start" },
-            { label: "HomeLife demo" },
-            { label: "HomeLife demo · stop" },
+            { label: "Resting", src: `${uploads}/cox-retail-3.0-store-ipad-remote-resting-1920x1080-1.jpg` },
+            { label: "Products", src: `${uploads}/cox-retail-3.0-store-ipad-remote-products-1920x1080-1.jpg` },
+            { label: "HomeLife overview", src: `${uploads}/cox-retail-3.0-store-ipad-remote-homelife-overview-1920x1080-1.jpg` },
+            { label: "HomeLife demo · start", src: `${uploads}/cox-retail-3.0-store-ipad-remote-homelife-demo-start-1920x1080-1.jpg` },
+            { label: "HomeLife demo", src: `${uploads}/cox-retail-3.0-store-ipad-remote-homelife-demo-1920x1080-1.jpg` },
+            { label: "HomeLife demo · stop", src: `${uploads}/cox-retail-3.0-store-ipad-remote-homelife-demo-stop-1920x1080-1.jpg` },
           ],
         },
         {
           title: "Discover Cox App",
           summary: "A mobile app showing Cox products and Contour TV.",
           layout: "tall",
-          shots: [{ label: "App home" }, { label: "Products" }, { label: "Contour TV" }, { label: "Contour TV · two" }],
+          shots: [
+            { label: "App home", src: `${uploads}/discover-cox-app.png` },
+            { label: "Products", src: `${uploads}/discover-cox-app-products.png` },
+            { label: "Contour TV", src: `${uploads}/discover-cox-app-contour-tv.png` },
+            { label: "Contour TV · two", src: `${uploads}/discover-cox-app-contour-tv-two.png` },
+          ],
         },
         {
           title: "The Connections Project",
           summary: "[ADD A LINE ABOUT THIS PROJECT]",
           layout: "single",
-          shots: [{ label: "The Connections Project" }],
+          shots: [{ label: "The Connections Project", src: `${uploads}/the-connections-project.jpg` }],
         },
       ],
     },
