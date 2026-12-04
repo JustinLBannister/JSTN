@@ -1,0 +1,54 @@
+/* Button: primary (the default look) wipes to crimson on hover and focus. The arrow is always visible. */
+.button {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--control);
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-fg);
+  color: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: var(--text-control);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--dur-base) ease;
+}
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-wipe) var(--ease);
+}
+.button__label,
+.button__arrow { position: relative; }
+.button__arrow { width: 18px; height: 18px; transition: transform var(--dur-base) ease; }
+
+.button:hover,
+.button:focus-visible { color: var(--color-on-accent); }
+.button:hover::before,
+.button:focus-visible::before { transform: scaleX(1); }
+.button:hover .button__arrow,
+.button:focus-visible .button__arrow { transform: translateX(3px); }
+
+.button--outline {
+  background: transparent;
+  color: var(--color-fg);
+  border: var(--hairline) solid var(--color-line-strong);
+}
+.button--block { display: flex; width: 100%; }
+.button--sm { min-height: var(--tap); padding: 0 20px; gap: 10px; }
+
+/* Outline keeps the same wipe; its border picks up the accent too. */
+.button--outline:hover,
+.button--outline:focus-visible { border-color: var(--color-accent); }

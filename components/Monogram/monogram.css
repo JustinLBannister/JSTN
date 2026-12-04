@@ -1,0 +1,12 @@
+/* Monogram: J plus the stop, for avatars and the favicon. */
+.monogram {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.042em;
+  color: var(--color-fg);
+  font-family: var(--font-condensed);
+  font-size: 120px;
+  font-weight: var(--weight-semibold);
+  line-height: 0.85;
+}
+.monogram--on-light { color: var(--color-bg); }
