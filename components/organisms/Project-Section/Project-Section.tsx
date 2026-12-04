@@ -15,10 +15,12 @@ export default function ProjectSection({ part, index, href }: ProjectSectionProp
     <section className="jstn-project-section" aria-labelledby={titleId}>
       <div className="jstn-project-section__label">
         <span>[{number}] Project</span>
-        <span className="jstn-project-section__fig">
-          Fig. {number} · {count} {unit}
-          {count === 1 ? "" : "s"}
-        </span>
+        {count > 0 && (
+          <span className="jstn-project-section__fig">
+            Fig. {number} · {count} {unit}
+            {count === 1 ? "" : "s"}
+          </span>
+        )}
       </div>
       <div className="jstn-project-section__head">
         <h2 className="jstn-project-section__title" id={titleId}>
@@ -33,7 +35,7 @@ export default function ProjectSection({ part, index, href }: ProjectSectionProp
           )}
         </div>
       </div>
-      <Gallery layout={part.layout} shots={part.shots} name={part.title} />
+      {count > 0 && <Gallery layout={part.layout} shots={part.shots} name={part.title} />}
     </section>
   );
 }

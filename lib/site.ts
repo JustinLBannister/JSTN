@@ -24,6 +24,8 @@ export const services: NavChild[] = [
 export const projects: NavChild[] = [
   { label: "Cox Communications", href: "/projects/cox-communications" },
   { label: "Sagepath", href: "/projects/sagepath" },
+  { label: "SapientRazorfish", href: "/projects/sapientrazorfish" },
+  { label: "Shaw Industries", href: "/projects/shaw-industries" },
 ];
 
 export const primaryNav: NavItem[] = [
@@ -45,6 +47,7 @@ export function yearsOfExperience(now: Date = new Date()): number {
 }
 
 export const settings = {
+  url: "https://justinlbannister.com",
   name: "Justin L. Bannister",
   role: "Digital Consultant",
   availability: "Open",

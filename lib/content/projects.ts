@@ -16,7 +16,12 @@ export type ProjectPart = {
   summary: string;
   /** "wide" = 16:9 screens, "tall" = 3:4 phone screens, "single" = one 16:9 image. */
   layout: "wide" | "tall" | "single";
+  /** Empty until images exist; the page then skips its gallery. */
   shots: GalleryShot[];
+  /** The client, when it differs from the project's (agency work). */
+  client?: string;
+  /** The live site or write-up, linked from the current About page. */
+  url?: string;
 };
 
 export type Project = {
@@ -33,7 +38,7 @@ export type Project = {
 };
 
 export const projectsPage = {
-  intro: "Two projects, from first brief to launch.",
+  intro: "Selected projects, from first brief to launch.",
   note: "Selected work",
 };
 
@@ -105,13 +110,13 @@ export const projects: Project[] = [
     summary:
       "Front-end work alongside designers, bringing responsive design to clients, plus interactive experiences for The World of Coca-Cola’s bottle room in Atlanta.",
     hasDetail: true,
-    preview: { caption: "Interactive timeline", headline: "World of Coca-Cola Timeline.", note: "World of Coca-Cola · Home Depot" },
+    preview: { caption: "Interactive timeline", headline: "World of Coca-Cola Timeline.", note: "7 projects inside" },
     detail: {
       specs: [
         { key: "Role", value: "Front-End Developer" },
         { key: "Team", value: "Sagepath" },
         { key: "Scope", value: "Front-end · UI/UX · Responsive" },
-        { key: "Projects", value: "02" },
+        { key: "Projects", value: "07" },
       ],
       // From the current site's Sagepath page.
       statement:
@@ -123,6 +128,8 @@ export const projects: Project[] = [
           summary: "Interactive experiences for The World of Coca-Cola’s bottle room in Atlanta.",
           layout: "single",
           shots: [{ label: "Interactive timeline", video: `${media}/2020/08/world-of-coca-cola-timeline.mov` }],
+          client: "The World of Coca-Cola",
+          url: "https://www.worldofcoca-cola.com/",
         },
         {
           slug: "home-depot-annual-report",
@@ -130,7 +137,105 @@ export const projects: Project[] = [
           summary: "[ADD A LINE ABOUT THIS PROJECT]",
           layout: "single",
           shots: [{ label: "Home Depot Annual Report" }],
+          client: "The Home Depot",
+          url: "http://www.homedepotar.com/",
         },
+        { slug: "rocktenn", title: "RockTenn", client: "RockTenn", summary: "[ADD A LINE ABOUT THIS PROJECT]", layout: "single", shots: [], url: "https://www.westrock.com/" },
+        {
+          slug: "nes-rentals",
+          title: "NES Rentals",
+          client: "NES Rentals",
+          summary: "[ADD A LINE ABOUT THIS PROJECT]",
+          layout: "single",
+          shots: [],
+          url: "https://www.unitedrentals.com/our-company/press-room/press-releases/detail/united-rentals-acquire-nes-rentals",
+        },
+        {
+          slug: "mckesson",
+          title: "McKesson",
+          client: "McKesson",
+          summary: "[ADD A LINE ABOUT THIS PROJECT]",
+          layout: "single",
+          shots: [],
+          url: "https://www.medtechy.com/message-boards/boards/companies/mckesson",
+        },
+        { slug: "best-buy", title: "Best Buy Community Forums", client: "Best Buy", summary: "A customer community forum built on Lithium.", layout: "single", shots: [], url: "https://forums.bestbuy.com/" },
+        { slug: "autodesk", title: "Autodesk Community Forums", client: "Autodesk", summary: "A customer community forum built on Lithium.", layout: "single", shots: [], url: "https://forums.autodesk.com/" },
+      ],
+    },
+  },
+  {
+    slug: "sapientrazorfish",
+    context: "Agency",
+    disciplines: "Component sites · Accessibility · In-store",
+    title: "SapientRazorfish",
+    client: "SapientRazorfish",
+    role: "Senior Engineer L1",
+    // From the current About page.
+    summary:
+      "Creating entirely new component-based websites, and executing accessibility audits for clients to ensure level A and AA compliance.",
+    hasDetail: true,
+    preview: { caption: "Client work", headline: "The North Face.", note: "6 projects inside" },
+    detail: {
+      specs: [
+        { key: "Role", value: "Senior Engineer L1" },
+        { key: "Team", value: "SapientRazorfish" },
+        { key: "Scope", value: "Component sites · Accessibility · In-store" },
+        { key: "Projects", value: "06" },
+      ],
+      statement:
+        "Built component-based sites from custom designs, a cross-domain login component used across AT&T brands, and an in-store experience for Cox Enterprises with Second Story. Ran accessibility audits to Level A and AA.",
+      parts: [
+        { slug: "las-vegas-market", title: "Las Vegas Market", client: "Las Vegas Market", summary: "[ADD A LINE ABOUT THIS PROJECT]", layout: "single", shots: [], url: "https://www.lasvegasmarket.com/" },
+        { slug: "the-north-face", title: "The North Face", client: "The North Face", summary: "[ADD A LINE ABOUT THIS PROJECT]", layout: "single", shots: [], url: "https://www.thenorthface.com/" },
+        { slug: "altria-marlboro", title: "Altria / Marlboro", client: "Altria", summary: "[ADD A LINE ABOUT THIS PROJECT]", layout: "single", shots: [], url: "https://www.altria.com/en" },
+        {
+          slug: "cox-discovery-center",
+          title: "Cox Discovery Center",
+          client: "Cox Enterprises",
+          summary: "An in-store experience for Cox Enterprises, built with Second Story.",
+          layout: "single",
+          shots: [],
+          url: "https://secondstory.com/work/cox-media-group-cox-discovery-center",
+        },
+        { slug: "att", title: "AT&T", client: "AT&T", summary: "A cross-domain login component used across AT&T brands.", layout: "single", shots: [], url: "https://www.att.com/" },
+        { slug: "valic", title: "VALIC", client: "VALIC", summary: "[ADD A LINE ABOUT THIS PROJECT]", layout: "single", shots: [], url: "https://www.valic.com/" },
+      ],
+    },
+  },
+  {
+    slug: "shaw-industries",
+    context: "In-house",
+    disciplines: "WordPress · Mobile-first · Microsites",
+    title: "Shaw Industries",
+    client: "Shaw Industries",
+    role: "Front-End Developer",
+    // From the current About page.
+    summary:
+      "Developed an efficient system to manage microsites. Other projects were focused on brand support and direction.",
+    hasDetail: true,
+    preview: { caption: "Brand sites", headline: "Shaw Contract Group.", note: "4 projects inside" },
+    detail: {
+      specs: [
+        { key: "Role", value: "Front-End Developer" },
+        { key: "Team", value: "Shaw Industries" },
+        { key: "Scope", value: "WordPress · Mobile-first · Microsites" },
+        { key: "Projects", value: "04" },
+      ],
+      statement:
+        "Web development for five commercial brands, centralized into one mobile-first WordPress installation that cut microsite update time by 40 percent.",
+      parts: [
+        { slug: "shaw-contract-group", title: "Shaw Contract Group", summary: "[ADD A LINE ABOUT THIS PROJECT]", layout: "single", shots: [], url: "https://www.shawcontract.com/en-us" },
+        { slug: "patcraft", title: "Patcraft", client: "Patcraft", summary: "[ADD A LINE ABOUT THIS PROJECT]", layout: "single", shots: [], url: "https://www.patcraft.com/" },
+        {
+          slug: "shaw-hospitality-group",
+          title: "Shaw Hospitality Group",
+          summary: "[ADD A LINE ABOUT THIS PROJECT]",
+          layout: "single",
+          shots: [],
+          url: "https://www.shawcontract.com/en-us/sectors/hospitality",
+        },
+        { slug: "shaw-floors", title: "Shaw Floors", summary: "[ADD A LINE ABOUT THIS PROJECT]", layout: "single", shots: [], url: "https://shawfloors.com/" },
       ],
     },
   },

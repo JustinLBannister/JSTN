@@ -6,7 +6,8 @@ import CtaBand from "@/components/molecules/Cta-Band/Cta-Band";
 import Gallery from "@/components/molecules/Gallery/Gallery";
 import Section from "@/components/molecules/Section/Section";
 import SpecRow from "@/components/molecules/Spec-Row/Spec-Row";
-import InnerPage from "@/components/templates/Inner-Page/Inner-Page";
+import Button from "@/components/atoms/Button/Button";
+import InnerPage, { IntroAction } from "@/components/templates/Inner-Page/Inner-Page";
 import { getProjectPart, projects } from "@/lib/content/projects";
 
 type Params = { params: Promise<{ slug: string; part: string }> };
@@ -30,6 +31,7 @@ export default async function ProjectPartPage({ params }: Params) {
   if (!found) notFound();
   const { project, part, index, total } = found;
   const pad = (n: number) => String(n).padStart(2, "0");
+  const count = part.shots.length;
   const media = part.shots.every((shot) => shot.video) ? "Video" : part.layout === "single" ? "Image" : "Screens";
   return (
     <InnerPage
@@ -44,19 +46,28 @@ export default async function ProjectPartPage({ params }: Params) {
           <SpecRow
             label="Project at a glance"
             specs={[
-              { key: "Client", value: project.client },
+              { key: "Client", value: part.client ?? project.client },
               { key: "Role", value: project.role },
-              { key: "Team", value: project.context },
-              { key: media, value: pad(part.shots.length) },
+              { key: "Team", value: project.detail?.specs.find((spec) => spec.key === "Team")?.value ?? project.context },
+              ...(count > 0 ? [{ key: media, value: pad(count) }] : []),
             ]}
           />
           <Statement>{part.summary}</Statement>
+          {part.url && (
+            <IntroAction>
+              <Button href={part.url} variant="outline" arrow>
+                Visit site
+              </Button>
+            </IntroAction>
+          )}
         </>
       }
     >
-      <Section index="01" title={media === "Screens" ? "Screens" : media} note={`Fig. 01 · ${part.shots.length} ${media.toLowerCase()}`} gap="xl">
-        <Gallery layout={part.layout} shots={part.shots} name={part.title} />
-      </Section>
+      {count > 0 && (
+        <Section index="01" title={media === "Screens" ? "Screens" : media} note={`Fig. 01 · ${count} ${media.toLowerCase()}`} gap="xl">
+          <Gallery layout={part.layout} shots={part.shots} name={part.title} />
+        </Section>
+      )}
       <CtaBand />
     </InnerPage>
   );
