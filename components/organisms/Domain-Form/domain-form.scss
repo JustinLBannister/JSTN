@@ -1,0 +1,68 @@
+@use "abstracts" as *;
+
+// Domain-Form: fields stacked 24px apart; first and last name side by side from sm.
+.jstn-domain-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+
+  &__pair {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    @include mq(sm) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  // Same label line as Field, for the domain group (a group has no <label>).
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    @include label;
+  }
+
+  &__flag {
+    color: var(--color-muted);
+  }
+
+  &__group--invalid &__head {
+    color: var(--color-error);
+  }
+
+  // Same error line as Field.
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--color-error);
+    font-size: var(--text-error);
+
+    &::before {
+      content: "";
+      flex: 0 0 6px;
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+    }
+  }
+
+  &__submit {
+    display: flex;
+    flex-direction: column;
+
+    @include mq(sm) {
+      flex-direction: row;
+    }
+  }
+}

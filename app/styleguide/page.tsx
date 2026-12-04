@@ -51,9 +51,11 @@ import Wordmark from "@/components/molecules/Wordmark/Wordmark";
 import BrandGrid from "@/components/organisms/Brand-Grid/Brand-Grid";
 import CaseStudy from "@/components/organisms/Case-Study/Case-Study";
 import ContactForm from "@/components/organisms/Contact-Form/Contact-Form";
+import DomainForm from "@/components/organisms/Domain-Form/Domain-Form";
 import ProjectSection from "@/components/organisms/Project-Section/Project-Section";
 import { aboutPage, experience, toolbox } from "@/lib/content/about";
 import { contactPage, nextSteps } from "@/lib/content/contact";
+import { domains } from "@/lib/content/domains";
 import { brands, readout, stats, testimonial } from "@/lib/content/home";
 import { privacy } from "@/lib/content/legal";
 import { story } from "@/lib/content/philanthropy";
@@ -141,6 +143,7 @@ const index: { tier: string; entries: Entry[] }[] = [
       { name: "Project-Section", block: "project-section" },
       { name: "Brand-Grid", block: "brand-grid" },
       { name: "Contact-Form", block: "contact-form" },
+      { name: "Domain-Form", block: "domain-form" },
       { name: "Modal", block: "modal" },
       { name: "Start-Project", block: "start-project" },
       { name: "Site-Header", block: "site-header", live: "top of this page" },
@@ -516,6 +519,11 @@ export default function Styleguide() {
         <Specimen name="Contact-Form">
           <div className="jstn-styleguide__form">
             <ContactForm packageOptions={contactPage.packageOptions} />
+          </div>
+        </Specimen>
+        <Specimen name="Domain-Form" note="domain choice sets the total">
+          <div className="jstn-styleguide__form">
+            <DomainForm domains={domains} />
           </div>
         </Specimen>
         <Specimen name="Modal">

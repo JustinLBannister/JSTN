@@ -15,6 +15,11 @@ export async function submitContact(_data: FormData): Promise<SubmitResult> {
   return { ok: false, reason: "not-connected" };
 }
 
+// TODO(step 10): same, for the domain purchase form.
+export async function submitDomainPurchase(_data: FormData): Promise<SubmitResult> {
+  return { ok: false, reason: "not-connected" };
+}
+
 export const START_PROJECT_EVENT = "jstn:start-project";
 
 /** Opens the Start a project modal from anywhere on the page. */
