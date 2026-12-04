@@ -33,4 +33,9 @@
   @include mq(lg) {
     display: none;
   }
+
+  // Visible at every width (used by the styleguide)
+  &--always {
+    display: flex;
+  }
 }

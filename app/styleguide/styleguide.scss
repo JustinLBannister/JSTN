@@ -1,24 +1,168 @@
+@use "abstracts" as *;
+
 // Internal preview of built components. Not linked from the site.
 .jstn-styleguide {
   display: flex;
   flex-direction: column;
   gap: var(--space-section-sm);
   padding: var(--space-section-sm) var(--space-page);
-}
-.jstn-styleguide__section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-gap);
-  padding-top: var(--space-gap);
-  border-top: var(--hairline) solid var(--color-line);
-}
-.jstn-styleguide__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 32px;
-}
-.jstn-styleguide__light {
-  padding: 32px;
-  background: var(--color-fg);
+
+  // Index of every component, one column per tier
+  &__index {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-gap);
+    padding-top: var(--space-gap);
+    border-top: var(--hairline) solid var(--color-line);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__group-title {
+    @include label;
+    color: var(--color-muted);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    color: var(--color-fg);
+    font-size: var(--text-body-sm);
+    text-decoration: none;
+    @include motion(color);
+
+    @include hover-focus {
+      color: var(--color-hover);
+      text-decoration: underline;
+    }
+  }
+
+  &__live {
+    color: var(--color-muted);
+    font-size: var(--text-body-sm);
+  }
+
+  &__live-note {
+    @include label;
+  }
+
+  // One atomic tier
+  &__tier {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-section-sm);
+  }
+
+  &__tier-title {
+    margin: 0;
+    padding-top: var(--space-gap);
+    border-top: var(--hairline) solid var(--color-line-strong);
+    font-size: var(--text-h2);
+    letter-spacing: var(--tracking-h2);
+    line-height: 1;
+  }
+
+  // One component specimen
+  &__specimen {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-gap);
+    padding-top: var(--space-gap);
+    border-top: var(--hairline) solid var(--color-line);
+    scroll-margin-top: var(--space-section-sm);
+  }
+
+  &__specimen-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: var(--text-card-title-sm);
+    font-weight: 500;
+  }
+
+  &__block {
+    @include label;
+    color: var(--color-muted);
+  }
+
+  // Layout helpers for specimens
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-gap);
+    padding-top: var(--space-gap);
+    border-top: var(--hairline) solid var(--color-line);
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 32px;
+  }
+
+  &__light {
+    padding: 32px;
+    background: var(--color-fg);
+  }
+
+  &__icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__narrow {
+    max-width: 420px;
+  }
+
+  &__form {
+    max-width: 640px;
+  }
+
+  &__figures {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-gap);
+
+    @include mq(md) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  // Room for the open dropdown, which is positioned absolutely
+  &__dropdown {
+    position: relative;
+    min-height: 360px;
+  }
 }
