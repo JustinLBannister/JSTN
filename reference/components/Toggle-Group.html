@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toggle Group component</title>
+<!-- Visual reference only. Inline styles carry the exact values; rebuild as BEM classes per docs/Components.md. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div style="width: 360px; height: 110px; box-sizing: border-box; padding: 32px; background: #0A0A0A; color: #EDEDED; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; justify-content: center">
+<div role="group" aria-label="Sort brands" style="display: flex; gap: 8px">
+<button type="button" aria-pressed="true" style="display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 16px; border-radius: 0; cursor: pointer; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid #EDEDED; background: #EDEDED; color: #0A0A0A">By category</button>
+<button type="button" aria-pressed="false" style="display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 16px; border-radius: 0; cursor: pointer; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid #4A4A4A; background: #0A0A0A; color: #EDEDED">A to Z</button>
+</div>
+</div>
+</body>
+</html>

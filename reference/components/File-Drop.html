@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Drop component</title>
+<!-- Visual reference only. Inline styles carry the exact values; rebuild as BEM classes per docs/Components.md. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div style="width: 520px; height: 230px; box-sizing: border-box; padding: 32px; background: #0A0A0A; color: #EDEDED; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; justify-content: center">
+<div style="display: flex; flex-direction: column; gap: 8px; position: relative">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; ">
+<label for="c-brief">Upload your project brief</label>
+<div style="color: #8F8F8F">Optional</div>
+</div>
+<label for="c-brief" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 104px; box-sizing: border-box; padding: 16px; border: 1px dashed #4A4A4A; background: #0A0A0A; cursor: pointer; text-align: center; font-size: 17px; color: #8F8F8F">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14V3M5 8l5-5 5 5M3 17h14"/></svg>
+<span>Click or drag a file to this area to upload.</span>
+</label>
+<input id="c-brief" type="file" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+</div>
+</div>
+</body>
+</html>

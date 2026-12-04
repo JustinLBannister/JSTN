@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field component</title>
+<!-- Visual reference only. Inline styles carry the exact values; rebuild as BEM classes per docs/Components.md. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div style="width: 520px; height: 380px; box-sizing: border-box; padding: 32px; background: #0A0A0A; color: #EDEDED; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; justify-content: center">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; ">
+<label for="c-name">01 · Your name</label>
+<div style="color: #8F8F8F">Required</div>
+</div>
+<input id="c-name" type="text" placeholder="First Last" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 14px 16px; border: 1px solid #4A4A4A; border-radius: 0; background: #0A0A0A; color: #EDEDED; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 18px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; ">
+<label for="c-msg">04 · Brief message</label>
+<div style="color: #8F8F8F">Required</div>
+</div>
+<textarea id="c-msg" rows="4" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 14px 16px; border: 1px solid #4A4A4A; border-radius: 0; background: #0A0A0A; color: #EDEDED; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; resize: vertical; line-height: 1.4"></textarea>
+</div>
+</div>
+</div>
+</body>
+</html>

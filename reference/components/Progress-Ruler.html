@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress Ruler component</title>
+<!-- Visual reference only. Inline styles carry the exact values; rebuild as BEM classes per docs/Components.md. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div style="width: 1440px; height: 110px; box-sizing: border-box; padding: 32px; background: #0A0A0A; color: #EDEDED; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; justify-content: center">
+<div role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34" style="position: relative; height: 9px; margin-bottom: 30px; border-top: 1px solid #4A4A4A; border-right: 1px solid #4A4A4A; background-image: repeating-linear-gradient(90deg, #4A4A4A 0, #4A4A4A 1px, transparent 1px, transparent 16px)">
+<div aria-hidden="true" style="position: absolute; left: 0; top: -1px; width: 34%; height: 10px; border-top: 1px solid #EDEDED; background-image: repeating-linear-gradient(90deg, #EDEDED 0, #EDEDED 1px, transparent 1px, transparent 16px)"></div>
+<div style="position: absolute; right: 66%; top: 14px; display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.08em">
+<div aria-hidden="true" style="width: 8px; height: 8px; background: #BA0C2F"></div>
+<div>34%</div>
+</div>
+</div>
+</div>
+</body>
+</html>

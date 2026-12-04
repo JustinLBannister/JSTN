@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Menu component</title>
+<!-- Visual reference only. Inline styles carry the exact values; rebuild as BEM classes per docs/Components.md. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 0px; background: #0A0A0A; color: #EDEDED; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; justify-content: center">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px">
+<div role="img" aria-label="JSTN wordmark" style="display: flex; align-items: baseline; gap: 3px; font-family: 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 40px; line-height: 0.85">
+<span aria-hidden="true">JSTN</span>
+<span aria-hidden="true" style="display: block; width: 6px; height: 6px; background: #BA0C2F"></span>
+</div>
+<button type="button" aria-label="Close menu" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: #BA0C2F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+</div>
+<div style="padding: 0 20px">
+<div aria-hidden="true" style="height: 9px; border-top: 1px solid #4A4A4A; border-right: 1px solid #4A4A4A; background-image: repeating-linear-gradient(90deg, #4A4A4A 0, #4A4A4A 1px, transparent 1px, transparent 16px)"></div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 20px">
+<nav aria-label="Main" style="display: flex; flex-direction: column; border-bottom: 1px solid #262626">
+<a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #262626; text-decoration: none; color: #EDEDED">
+<span style="font-size: 40px; font-weight: 500; line-height: 1; letter-spacing: -0.04em">About</span>
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8F8F8F"><span>[01]</span></span>
+</a>
+<a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #262626; text-decoration: none; color: #EDEDED">
+<span style="font-size: 40px; font-weight: 500; line-height: 1; letter-spacing: -0.04em">Philanthropy</span>
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8F8F8F"><span>[02]</span></span>
+</a>
+<a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #262626; text-decoration: none; color: #EDEDED" aria-expanded="true">
+<span style="font-size: 40px; font-weight: 500; line-height: 1; letter-spacing: -0.04em">Services</span>
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8F8F8F"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12"/></svg><span>[03]</span></span>
+</a>
+<div style="display: flex; flex-direction: column; padding: 0 0 12px 20px; border-left: 1px solid #4A4A4A; margin: 0 0 12px 4px">
+<a href="#" style="display: flex; align-items: center; min-height: 40px; text-decoration: none; color: #EDEDED; font-size: 18px">Basic website</a>
+<a href="#" style="display: flex; align-items: center; min-height: 40px; text-decoration: none; color: #EDEDED; font-size: 18px">Custom website</a>
+<a href="#" style="display: flex; align-items: center; min-height: 40px; text-decoration: none; color: #EDEDED; font-size: 18px">Branding + basic website</a>
+<a href="#" style="display: flex; align-items: center; min-height: 40px; text-decoration: none; color: #EDEDED; font-size: 18px">Branding + custom website</a>
+<a href="#" style="display: flex; align-items: center; min-height: 40px; text-decoration: none; color: #8F8F8F; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; ">All services</a>
+</div>
+<a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #262626; text-decoration: none; color: #EDEDED" aria-expanded="false">
+<span style="font-size: 40px; font-weight: 500; line-height: 1; letter-spacing: -0.04em">Projects</span>
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8F8F8F"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg><span>[04]</span></span>
+</a>
+<a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #262626; text-decoration: none; color: #EDEDED">
+<span style="font-size: 40px; font-weight: 500; line-height: 1; letter-spacing: -0.04em">Contact</span>
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8F8F8F"><span>[05]</span></span>
+</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 24px; text-decoration: none; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; background: #EDEDED; color: #0A0A0A"><span>Start a project</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+<div style="display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid #262626; font-size: 16px">
+<div style="display: flex; align-items: center; min-height: 44px">404-326-4694</div>
+<div style="display: flex; align-items: center; min-height: 44px">LinkedIn</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

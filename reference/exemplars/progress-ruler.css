@@ -1,0 +1,40 @@
+/* Progress-Ruler: a tick ruler under the header that fills as the page scrolls.
+   Set --progress (0 to 100) on the element from a scroll listener. */
+.progress-ruler {
+  --progress: 0;
+  --tick: var(--color-line-strong);
+  position: relative;
+  height: 9px;
+  margin: 0 var(--space-page) 30px;
+  border-top: var(--hairline) solid var(--tick);
+  border-right: var(--hairline) solid var(--tick);   /* the closing tick */
+  background-image: repeating-linear-gradient(90deg, var(--tick) 0, var(--tick) 1px, transparent 1px, transparent 16px);
+}
+.progress-ruler__fill {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: calc(var(--progress) * 1%);
+  height: 10px;
+  border-top: var(--hairline) solid var(--color-fg);
+  background-image: repeating-linear-gradient(90deg, var(--color-fg) 0, var(--color-fg) 1px, transparent 1px, transparent 16px);
+}
+/* Number first, crimson square to its right; the square's right edge marks the position */
+.progress-ruler__marker {
+  position: absolute;
+  top: 14px;
+  right: calc((100 - var(--progress)) * 1%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-label);
+  white-space: nowrap;
+}
+.progress-ruler__marker::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--color-accent);
+}
