@@ -1,0 +1,34 @@
+@use "abstracts" as *;
+
+// Figure: image with a mono caption line (label left, note right).
+.jstn-figure {
+  --figure-ratio: 16 / 9;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+
+  &--square { --figure-ratio: 1 / 1; }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--figure-ratio);
+    object-fit: cover;
+    border: var(--hairline) solid var(--color-line);
+  }
+
+  &__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--color-muted);
+    @include label;
+  }
+
+  &__label {
+    color: var(--color-fg);
+  }
+}

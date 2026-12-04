@@ -6,7 +6,7 @@ type SectionProps = {
   title: string;
   note?: string;
   id?: string;
-  gap?: "sm" | "md" | "lg";
+  gap?: "sm" | "md" | "xl" | "lg";
   children: React.ReactNode;
 };
 

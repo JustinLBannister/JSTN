@@ -1,0 +1,20 @@
+@use "abstracts" as *;
+
+// Card-Grid: responsive grid for Info-Cards and Offer-Cards. Columns are at least 300px.
+.jstn-card-grid {
+  --card-grid-min: 300px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--card-grid-min), 100%), 1fr));
+  gap: 40px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // Toolbox groups: wider columns, gaps swapped.
+  &--wide {
+    --card-grid-min: 320px;
+
+    gap: 32px 40px;
+  }
+}

@@ -1,0 +1,14 @@
+@use "abstracts" as *;
+
+// Tag-Group: a mono label over a list of tags (About toolbox).
+.jstn-tag-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__label {
+    margin: 0;
+    color: var(--color-muted);
+    @include label;
+  }
+}

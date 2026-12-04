@@ -1,0 +1,91 @@
+@use "abstracts" as *;
+
+// Experience-Row: one role. Phone: dates and role on one mono line, then employer, summary, clients.
+// From md: dates in a 132px column beside employer and role, summary and clients to the right.
+.jstn-experience-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 0;
+  border-top: var(--hairline) solid var(--color-line);
+
+  &__head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    align-items: baseline;
+  }
+
+  &__dates,
+  &__role {
+    margin: 0;
+    color: var(--color-muted);
+    @include label;
+  }
+
+  &__dates { grid-row: 1; grid-column: 1; }
+  &__role { grid-row: 1; grid-column: 2; }
+
+  &__employer {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+    font-size: var(--text-h3);
+    font-weight: var(--weight-medium);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  &__summary {
+    max-width: 680px;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-body);
+    line-height: 1.45;
+  }
+
+  @include mq(md) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px 56px;
+    padding: 28px 0;
+
+    &__head {
+      flex: 1 1 360px;
+      max-width: 500px;
+      grid-template-columns: 132px 1fr;
+      column-gap: 24px;
+      row-gap: 8px;
+      align-items: start;
+    }
+
+    &__dates { grid-row: 1 / span 2; grid-column: 1; padding-top: 10px; }
+    &__employer { grid-row: 1; grid-column: 2; margin: 0; }
+    &__role { grid-row: 2; grid-column: 2; }
+
+    &__body {
+      flex: 999 1 420px;
+      gap: 16px;
+    }
+
+    &__summary {
+      font-size: var(--text-body-lg);
+    }
+  }
+}
+
+.jstn-experience-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border-bottom: var(--hairline) solid var(--color-line);
+  list-style: none;
+}

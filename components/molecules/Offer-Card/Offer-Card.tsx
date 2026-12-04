@@ -1,3 +1,4 @@
+import CardGrid from "@/components/atoms/Card-Grid/Card-Grid";
 import { TagList } from "@/components/atoms/Tag/Tag";
 import type { Offer } from "@/lib/content/services";
 import "./offer-card.scss";
@@ -15,10 +16,10 @@ export default function OfferCard({ offer }: { offer: Offer }) {
 
 export function OfferGrid({ offers }: { offers: Offer[] }) {
   return (
-    <ul className="jstn-offer-grid">
+    <CardGrid>
       {offers.map((offer) => (
         <OfferCard key={offer.title} offer={offer} />
       ))}
-    </ul>
+    </CardGrid>
   );
 }

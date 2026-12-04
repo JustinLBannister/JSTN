@@ -1,6 +1,7 @@
 @use "abstracts" as *;
 
-// Section: a Section-Header followed by its content. The gap differs by section in the design.
+// Section: a Section-Header followed by its content. The gap differs by section in the design:
+// sm 16px, md 24px (default), xl 32px, lg 40px. Phones use 8px between header and content on list sections.
 .jstn-section {
   --section-gap: 24px;
 
@@ -11,4 +12,5 @@
 
   &--gap-sm { --section-gap: 16px; }
   &--gap-lg { --section-gap: 40px; }
+  &--gap-xl { --section-gap: 32px; }
 }
