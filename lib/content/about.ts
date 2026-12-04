@@ -64,7 +64,7 @@ export const experience: Experience[] = [
   },
   {
     employer: "Cox Communications",
-    role: "Senior Developer",
+    role: "Senior Technology Manager",
     start: "2019",
     end: "2021",
     summary:

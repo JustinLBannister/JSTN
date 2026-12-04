@@ -5,8 +5,8 @@ Decisions Justin has not made. Ask; do not assume.
 ## Blocking
 
 1. **Front-end framework.** `CLAUDE.md` assumes Next.js with WPGraphQL. Confirm, or name another.
-2. **Forms in a headless build.** WPForms will not render. Options: an API route that posts to WordPress or an email service, or a hosted form tool. The Contact form has four fields; Start a project has twelve plus a file upload.
-3. **The $125 consultation payment.** The live form charges on submit. Decide the payment provider and whether payment stays inside the form.
+2. **Forms in a headless build.** Decided 2026-12-04: Gravity Forms in WordPress (Justin installs the plugin later). The Next.js forms post their entries to Gravity Forms. The Contact form has four fields; Start a project has twelve plus a file upload.
+3. **The $125 consultation payment.** The live form charges on submit. Going with Gravity Forms (item 2), so payment likely runs through its Stripe add-on; confirm once the plugin is set up.
 4. **Hosting for the front end**, and whether WordPress moves to a subdomain (for example `cms.justinlbannister.com`).
 
 ## Content

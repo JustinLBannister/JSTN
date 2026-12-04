@@ -3,10 +3,11 @@ import type { Spec } from "@/components/molecules/Spec-Row/Spec-Row";
 // Projects. Static until step 10, when the Project post type in WordPress feeds this.
 // Projects 03 and 04 in the design (Fieldnote Health, Copperline Coffee) are invented placeholders and are not shipped.
 
-/** Screenshots on the current site's media library. Step 10 swaps these for the Project gallery field. */
-const uploads = "https://justinlbannister.com/wp-content/uploads/2020/07";
+/** Screenshots and video on the current site's media library. Step 10 swaps these for the Project gallery field. */
+const media = "https://justinlbannister.com/wp-content/uploads";
+const uploads = `${media}/2020/07`;
 
-export type GalleryShot = { label: string; src?: string };
+export type GalleryShot = { label: string; src?: string; video?: string };
 
 export type ProjectPart = {
   title: string;
@@ -41,13 +42,13 @@ export const projects: Project[] = [
     disciplines: "Digital signage · Native apps · Web",
     title: "Cox Communications",
     client: "Cox Communications",
-    role: "Senior Developer",
+    role: "Senior Technology Manager",
     summary: "Digital signage, native apps and web projects, reimagining customer journeys for a more touchless experience.",
     hasDetail: true,
     preview: { caption: "iPad remote", headline: "Retail 3.0 Store Experience.", note: "3 projects inside" },
     detail: {
       specs: [
-        { key: "Role", value: "Senior Developer" },
+        { key: "Role", value: "Senior Technology Manager" },
         { key: "Team", value: "The Brand Studio" },
         { key: "Scope", value: "Digital signage · Native apps · Web" },
         { key: "Projects", value: "03" },
@@ -98,8 +99,33 @@ export const projects: Project[] = [
     role: "Front-End Developer",
     summary:
       "Front-end work alongside designers, bringing responsive design to clients, plus interactive experiences for The World of Coca-Cola’s bottle room in Atlanta.",
-    hasDetail: false,
+    hasDetail: true,
     preview: { caption: "Interactive timeline", headline: "World of Coca-Cola Timeline.", note: "World of Coca-Cola · Home Depot" },
+    detail: {
+      specs: [
+        { key: "Role", value: "Front-End Developer" },
+        { key: "Team", value: "Sagepath" },
+        { key: "Scope", value: "Front-end · UI/UX · Responsive" },
+        { key: "Projects", value: "02" },
+      ],
+      // From the current site's Sagepath page.
+      statement:
+        "Sagepath was a place that allowed me to work closely with the designers and help facilitate the UI/UX process on several projects, and get responsive design off the ground for clients as it was becoming an industry standard.",
+      parts: [
+        {
+          title: "World of Coca-Cola Timeline",
+          summary: "Interactive experiences for The World of Coca-Cola’s bottle room in Atlanta.",
+          layout: "single",
+          shots: [{ label: "Interactive timeline", video: `${media}/2020/08/world-of-coca-cola-timeline.mov` }],
+        },
+        {
+          title: "Home Depot Annual Report",
+          summary: "[ADD A LINE ABOUT THIS PROJECT]",
+          layout: "single",
+          shots: [{ label: "Home Depot Annual Report" }],
+        },
+      ],
+    },
   },
 ];
 

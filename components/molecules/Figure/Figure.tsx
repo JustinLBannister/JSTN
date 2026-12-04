@@ -4,6 +4,8 @@ import "./figure.scss";
 type FigureProps = {
   /** Leave out until real art exists: the frame then shows `placeholder` in brackets. */
   src?: string | StaticImageData;
+  /** A video file to play in the frame instead of an image. */
+  video?: string;
   alt?: string;
   label: string;
   note?: string;
@@ -19,6 +21,7 @@ const ratioClass = { "16:9": null, "4:3": "jstn-figure--four-three", "3:4": "jst
 
 export default function Figure({
   src,
+  video,
   alt = "",
   label,
   note,
@@ -31,7 +34,9 @@ export default function Figure({
 }: FigureProps) {
   return (
     <figure className={["jstn-figure", ratioClass[ratio]].filter(Boolean).join(" ")}>
-      {src ? (
+      {video ? (
+        <video className="jstn-figure__image" src={video} controls muted playsInline preload="metadata" aria-label={alt || label} />
+      ) : src ? (
         <Image className="jstn-figure__image" src={src} alt={alt} width={width} height={height} sizes={sizes} priority={priority} />
       ) : (
         <div className="jstn-figure__placeholder" role="img" aria-label={`${label}: image to come`}>

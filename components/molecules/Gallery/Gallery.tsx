@@ -22,12 +22,13 @@ export default function Gallery({ layout, shots, name }: GalleryProps) {
         <li key={shot.label} className="jstn-gallery__item">
           <Figure
             src={shot.src}
-            alt={shot.src ? `${name}: ${shot.label}` : ""}
+            video={shot.video}
+            alt={shot.src || shot.video ? `${name}: ${shot.label}` : ""}
             width={size[layout][0]}
             height={size[layout][1]}
             sizes={layout === "tall" ? "(min-width: 700px) 25vw, 50vw" : "(min-width: 700px) 33vw, 100vw"}
             label={shot.label}
-            note={shot.src ? undefined : "[Screen]"}
+            note={shot.src || shot.video ? undefined : "[Screen]"}
             ratio={layout === "tall" ? "3:4" : "16:9"}
             placeholder="Screenshot needed"
           />

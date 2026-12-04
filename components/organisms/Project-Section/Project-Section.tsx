@@ -8,7 +8,7 @@ type ProjectSectionProps = { part: ProjectPart; index: number };
 export default function ProjectSection({ part, index }: ProjectSectionProps) {
   const number = String(index + 1).padStart(2, "0");
   const count = part.shots.length;
-  const unit = part.layout === "single" ? "image" : "screen";
+  const unit = part.shots.every((shot) => shot.video) ? "video" : part.layout === "single" ? "image" : "screen";
   const titleId = `project-${number}-title`;
   return (
     <section className="jstn-project-section" aria-labelledby={titleId}>
