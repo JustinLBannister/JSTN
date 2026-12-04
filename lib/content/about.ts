@@ -3,6 +3,7 @@
  * Mirrors the experience post type, skill_group taxonomy and About page fields in
  * docs/Content-Model.md; replaced by WordPress queries in step 10.
  */
+import { settings, yearsOfExperience } from "@/lib/site";
 import type { InfoCardData } from "@/components/molecules/Info-Card/Info-Card";
 
 export type Experience = {
@@ -19,11 +20,11 @@ export const aboutPage = {
   note: "Profile · Experience · Toolbox · Philanthropy",
   specs: [
     { key: "Role", value: "Digital Consultant" },
-    { key: "Experience", value: "15+ years" },
+    { key: "Experience", value: settings.experience },
     { key: "Base", value: "Atlanta, GA" },
     { key: "Availability", value: "Open" },
   ],
-  statement: "A seasoned, analytical creative technologist with over 15 years of experience.",
+  statement: `A seasoned, analytical creative technologist with over ${yearsOfExperience()} years of experience.`,
   profile: {
     lead: "I’m a creative technologist with a developer’s background and more than ten years in digital.",
     text: "I like hard problems, I know the development space well, and I take projects from inception to completion. Along the way I build real rapport with clients and the teams I work with.",

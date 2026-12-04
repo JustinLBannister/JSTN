@@ -34,12 +34,22 @@ export const primaryNav: NavItem[] = [
   { index: "05", label: "Contact", href: "/contact" },
 ];
 
+/** Justin graduated in December 2009; experience counts from then. */
+export const careerStart = new Date(2009, 11, 1);
+
+/** Whole years since careerStart. Static pages pick up the new count on each build. */
+export function yearsOfExperience(now: Date = new Date()): number {
+  let years = now.getFullYear() - careerStart.getFullYear();
+  if (now.getMonth() < careerStart.getMonth()) years -= 1;
+  return years;
+}
+
 export const settings = {
   name: "Justin L. Bannister",
   role: "Digital Consultant",
   availability: "Open",
   availabilityNote: "Open for projects",
-  experience: "15+ years",
+  experience: `${yearsOfExperience()}+ years`,
   city: "Atlanta",
   timeZone: "America/New_York",
   email: "JustinLBannister@gmail.com",
