@@ -1,0 +1,30 @@
+@use "abstracts" as *;
+
+// Site-Footer: name and role on the left, LinkedIn on the right.
+.jstn-site-footer {
+  --site-footer-line: var(--color-line);
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 32px;
+  padding: 16px var(--space-page);
+  border-top: var(--hairline) solid var(--site-footer-line);
+  font-size: var(--text-body);
+
+  &__name {
+    font-weight: var(--weight-medium);
+  }
+
+  &__role {
+    color: var(--color-muted);
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    @include tap-target;
+    color: var(--color-fg);
+  }
+}

@@ -12,3 +12,8 @@ body {
   font-size: var(--text-body);
   line-height: 1.45;
 }
+
+// The <main> landmark in app/layout.tsx. Focused by the skip link, so no outline.
+.jstn-main:focus {
+  outline: none;
+}

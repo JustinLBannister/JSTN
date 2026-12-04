@@ -1,17 +1,20 @@
+@use "sass:map";
+
 // Mobile-first breakpoints. Base rules target a 390px phone.
-// sm: Spec-Row stops stacking. md: desktop nav replaces the menu toggle.
+// sm: Spec-Row stops stacking. lg: desktop nav replaces the menu toggle (the handoff said 900px, but nav + CTA need ~1160px).
 $breakpoints: (
   sm: 700px,
   md: 900px,
   lg: 1200px,
+  xl: 1500px, // room for the header tagline beside the full nav
 );
 
 // @include mq(md) { ... }  →  @media (min-width: 900px)
 @mixin mq($name) {
-  @if not map-has-key($breakpoints, $name) {
-    @error "Unknown breakpoint `#{$name}`. Use one of #{map-keys($breakpoints)}.";
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Use one of #{map.keys($breakpoints)}.";
   }
-  @media (min-width: map-get($breakpoints, $name)) {
+  @media (min-width: map.get($breakpoints, $name)) {
     @content;
   }
 }

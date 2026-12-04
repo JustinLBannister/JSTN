@@ -1,0 +1,26 @@
+@use "abstracts" as *;
+
+// Page-Strip: index, note and status line at the top of every inner page.
+.jstn-page-strip {
+  --page-strip-line: var(--color-line);
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 32px;
+  padding: 14px var(--space-page);
+  border-bottom: var(--hairline) solid var(--page-strip-line);
+  background: var(--color-bg);
+  color: var(--color-muted);
+  @include label;
+
+  &__index {
+    color: var(--color-fg);
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}

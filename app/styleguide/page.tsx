@@ -6,6 +6,9 @@ import { TagList } from "@/components/atoms/Tag/Tag";
 import TextLink from "@/components/atoms/Text-Link/Text-Link";
 import ToggleGroup from "@/components/molecules/Toggle-Group/Toggle-Group";
 import Wordmark from "@/components/molecules/Wordmark/Wordmark";
+import PageStrip from "@/components/molecules/Page-Strip/Page-Strip";
+import StatusChips from "@/components/molecules/Status-Chips/Status-Chips";
+import { settings } from "@/lib/site";
 import "./styleguide.scss";
 
 export const metadata: Metadata = {
@@ -16,8 +19,9 @@ export const metadata: Metadata = {
 // Specimens mirror reference/components/*.html.
 export default function Styleguide() {
   return (
-    <main className="jstn-styleguide">
+    <div className="jstn-styleguide">
       <h1 className="jstn-label jstn-label--muted">Styleguide · built components</h1>
+      <p className="jstn-label jstn-label--muted">Header, menu, ruler and footer are live on this page.</p>
 
       <section className="jstn-styleguide__section" aria-labelledby="sg-brand">
         <h2 id="sg-brand" className="jstn-label jstn-label--muted">Wordmark · Monogram · Stop</h2>
@@ -70,6 +74,30 @@ export default function Styleguide() {
           ]}
         />
       </section>
-    </main>
+
+      <section className="jstn-styleguide__section" aria-labelledby="sg-strip">
+        <h2 id="sg-strip" className="jstn-label jstn-label--muted">Page-Strip</h2>
+        <PageStrip index="04" title="Projects" note="Selected work" status={settings.availabilityNote} />
+      </section>
+
+      <section className="jstn-styleguide__section" aria-labelledby="sg-chips">
+        <h2 id="sg-chips" className="jstn-label jstn-label--muted">Status-Chips</h2>
+        <StatusChips
+          chips={[
+            { tag: "Role", value: settings.role },
+            { tag: "Availability", value: settings.availability },
+            { tag: "Experience", value: settings.experience },
+            { tag: "Local time", city: settings.city, timeZone: settings.timeZone },
+          ]}
+        />
+        <StatusChips
+          grid
+          chips={[
+            { tag: "Availability", value: settings.availability },
+            { tag: "Local time", city: settings.city, timeZone: settings.timeZone },
+          ]}
+        />
+      </section>
+    </div>
   );
 }

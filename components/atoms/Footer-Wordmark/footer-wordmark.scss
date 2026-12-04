@@ -1,0 +1,30 @@
+@use "abstracts" as *;
+
+// Footer-Wordmark: outlined JUSTIN spread edge to edge, with U and I kept invisible so JSTN reads.
+.jstn-footer-wordmark {
+  --footer-wordmark-stroke: var(--color-line-strong);
+
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 0 var(--space-page) 45px;
+
+  &__word {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 0.03em;
+    color: transparent;
+    font-family: var(--font-condensed);
+    font-size: clamp(96px, 34vw, 520px);
+    font-weight: 700;
+    line-height: 0.74;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    -webkit-text-stroke: var(--hairline) var(--footer-wordmark-stroke);
+  }
+
+  &__letter--ghost {
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,107 @@
+@use "abstracts" as *;
+
+// Nav-Dropdown: panel under a Main-Nav item. Its left edge lines up with the link text.
+// Opens with the --open modifier, set by Main-Nav on hover and focus.
+.jstn-nav-dropdown {
+  --nav-dropdown-width: 340px;
+  --nav-dropdown-border: var(--color-line-strong);
+  --nav-dropdown-bg: var(--color-bg);
+  --nav-dropdown-row-hover: var(--color-hover);
+
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: var(--nav-dropdown-width);
+  padding: 8px;
+  border: var(--hairline) solid var(--nav-dropdown-border);
+  background: var(--nav-dropdown-bg);
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  pointer-events: none;
+  @include motion(
+    opacity var(--dur-fast) ease,
+    transform var(--dur-base) var(--ease),
+    visibility 0s linear var(--dur-base)
+  );
+
+  &--open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 12px;
+    color: var(--color-fg);
+    font-size: var(--text-body-lg);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(-6px);
+    @include motion(
+      opacity 0.25s ease,
+      transform var(--dur-base) var(--ease),
+      background-color var(--dur-press) ease
+    );
+
+    @for $i from 2 through 8 {
+      &:nth-child(#{$i}) { transition-delay: #{($i - 1) * 0.04}s; }
+    }
+
+    @include hover-focus {
+      background-color: var(--nav-dropdown-row-hover);
+    }
+  }
+
+  &--open &__row {
+    opacity: 1;
+    transform: none;
+  }
+
+  &__stop {
+    width: 6px;
+    height: 6px;
+    background: var(--color-accent);
+    transform: scale(0);
+    @include motion(transform var(--dur-fast) ease);
+  }
+
+  &__arrow {
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    opacity: 0;
+    transform: translateX(-6px);
+    @include motion(opacity var(--dur-fast) ease, transform 0.25s ease);
+  }
+
+  &__row:hover &__stop,
+  &__row:focus-visible &__stop {
+    transform: scale(1);
+  }
+
+  &__row:hover &__arrow,
+  &__row:focus-visible &__arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  &__all {
+    margin-top: 8px;
+    border-top: var(--hairline) solid var(--color-line);
+    color: var(--color-muted);
+    @include label;
+  }
+}

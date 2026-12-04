@@ -1,0 +1,60 @@
+@use "abstracts" as *;
+
+// Site-Header: brand, tagline, Main-Nav and CTA, with the Progress-Ruler beneath.
+// Sticky so the ruler stays in view while the page scrolls.
+.jstn-site-header {
+  --site-header-bg: var(--color-bg);
+
+  position: sticky;
+  top: 0;
+  display: flow-root; // keeps the ruler's bottom margin (room for its marker) inside the header background
+  z-index: 10;
+  background: var(--site-header-bg);
+
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 32px;
+    padding: 14px 20px;
+
+    @include mq(lg) {
+      padding: 16px var(--space-page);
+    }
+  }
+
+  &__brand-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    @include tap-target;
+    color: var(--color-fg);
+    text-decoration: none;
+  }
+
+  &__tagline {
+    display: none;
+    color: var(--color-muted);
+    @include label;
+
+    // Brand, tagline, nav and CTA only fit on one row from about 1500px.
+    @include mq(xl) {
+      display: block;
+    }
+  }
+
+  &__cta {
+    display: none;
+
+    @include mq(lg) {
+      display: inline-flex;
+    }
+  }
+}

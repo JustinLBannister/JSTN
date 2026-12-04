@@ -1,0 +1,69 @@
+@use "abstracts" as *;
+
+// Main-Nav: desktop only. Hidden below lg (1200px) in favour of Mobile-Menu: the full nav and CTA need that width.
+.jstn-main-nav {
+  --main-nav-fg: var(--color-muted);
+  --main-nav-fg-active: var(--color-fg);
+  --main-nav-underline: var(--color-fg);
+
+  display: none;
+
+  @include mq(lg) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 28px;
+    @include label(var(--text-control));
+  }
+
+  &__item {
+    position: relative;
+  }
+
+  &__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    @include tap-target;
+    color: var(--main-nav-fg);
+    text-decoration: none;
+    @include motion(color var(--dur-fast) ease);
+
+    // Hairline underline that scales in from the left.
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 8px;
+      left: 0;
+      height: 1px;
+      background: var(--main-nav-underline);
+      transform: scaleX(0);
+      transform-origin: left;
+      @include motion(transform var(--dur-base) var(--ease));
+    }
+  }
+
+  &__chevron {
+    @include motion(transform 0.25s ease);
+  }
+
+  // Hover and keyboard focus anywhere inside the item light it up.
+  &__item:hover &__link,
+  &__item:focus-within &__link,
+  &__item--open &__link,
+  &__item--current &__link {
+    color: var(--main-nav-fg-active);
+  }
+
+  &__item:hover &__link::after,
+  &__item:focus-within &__link::after,
+  &__item--open &__link::after {
+    transform: scaleX(1);
+  }
+
+  &__item--open &__chevron {
+    transform: rotate(180deg);
+  }
+}

@@ -1,0 +1,22 @@
+@use "abstracts" as *;
+
+// Skip-Link: first focusable element on every page; visible only on keyboard focus.
+.jstn-skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  @include tap-target;
+  padding: 0 16px;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  @include label(var(--text-control));
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}

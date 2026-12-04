@@ -20,7 +20,7 @@ Front end confirmed by Justin: Next.js (App Router), headless WordPress hosted o
 - **Atomic design.** Components sit in `components/atoms`, `molecules`, `organisms` and `templates`; Next.js routes in `app/` are the pages. An atom has no child components; a molecule combines atoms; an organism is a full section of the UI (header, footer, form).
 - **Three token tiers (Material-style).** Reference values live only in `styles/tokens/` (one partial per category). System tokens there are roles (`--color-bg`, `--text-label`). Each component declares its own component tokens at the top of its block (`--button-bg: var(--color-fg)`), and modifiers change only those tokens. Tokens stay CSS custom properties so the Paper theme can swap them at runtime.
 - **Tokens only.** Colors, type, spacing and motion come from the tokens. Do not hard-code hex values.
-- **Sass helpers, not ad-hoc rules.** Use the mixins in `styles/abstracts/`: `mq(sm|md|lg)` for breakpoints, `hover-focus` for hover states (always shared with focus), `pressed`, `motion(...)` for transitions, `label(...)` for mono labels, `tap-target`.
+- **Sass helpers, not ad-hoc rules.** Use the mixins in `styles/abstracts/`: `mq(sm|md|lg|xl)` for breakpoints, `hover-focus` for hover states (always shared with focus), `pressed`, `motion(...)` for transitions, `label(...)` for mono labels, `tap-target`.
 - **Nest with `&`** for elements and modifiers (`&__arrow`, `&--outline`), no deeper than one block. Never nest a second block inside another.
 - **Semantic HTML.** Real `<button>`, `<a>`, `<nav>`, `<label for>`. One `<h1>` per page.
 - **Simple over clever.** Prefer straightforward solutions to abstractions.

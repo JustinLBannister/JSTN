@@ -1,0 +1,36 @@
+@use "abstracts" as *;
+
+// Menu-Toggle: crimson square with three bars that fold into an X when open.
+.jstn-menu-toggle {
+  --menu-toggle-bg: var(--color-accent);
+  --menu-toggle-bar: var(--color-on-accent);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--menu-toggle-bg);
+  cursor: pointer;
+
+  &__bar {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--menu-toggle-bar);
+    @include motion(transform var(--dur-base) var(--ease), opacity var(--dur-fast) ease);
+  }
+
+  &--open &__bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  &--open &__bar:nth-child(2) { opacity: 0; }
+  &--open &__bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  @include mq(lg) {
+    display: none;
+  }
+}
