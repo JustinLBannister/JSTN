@@ -3,8 +3,8 @@ import "./page-hero.scss";
 type PageHeroProps = {
   title: string;
   mark?: "." | "?";
-  /** "home" for the larger home greeting, "project" for the smaller project detail title. */
-  size?: "home" | "project";
+  /** home: larger greeting. project: long client names. legal: Privacy and Terms. error: "404.". */
+  size?: "home" | "project" | "legal" | "error";
   /** Start of the title that sits on its own line ("Hello," on the homepage). */
   breakAfter?: string;
 };

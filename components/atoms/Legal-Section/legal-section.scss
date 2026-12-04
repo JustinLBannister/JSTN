@@ -1,0 +1,47 @@
+@use "abstracts" as *;
+
+// Legal-Section: index, heading and body under a top rule.
+.jstn-legal-section {
+  --legal-section-line: var(--color-line);
+  --legal-section-title-size: 26px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: var(--hairline) solid var(--legal-section-line);
+  scroll-margin-top: 120px; // clears the sticky header when jumped to from the Toc
+
+  @include mq(sm) {
+    --legal-section-title-size: 32px;
+  }
+
+  &__index {
+    margin: 0;
+    color: var(--color-muted);
+    @include label;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--legal-section-title-size);
+    font-weight: var(--weight-medium);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 680px;
+    color: var(--color-muted);
+    font-size: var(--text-body-lg);
+    line-height: 1.55;
+
+    // Paragraphs come from the WordPress editor, so they carry no classes.
+    p {
+      margin: 0;
+    }
+  }
+}

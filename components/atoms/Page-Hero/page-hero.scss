@@ -4,12 +4,13 @@
 .jstn-page-hero {
   --page-hero-size: var(--text-hero-sm);
   --page-hero-leading: 0.92;
+  --page-hero-tracking: var(--tracking-hero);
 
   margin: 0;
   font-size: var(--page-hero-size);
   font-weight: var(--weight-medium);
   line-height: var(--page-hero-leading);
-  letter-spacing: var(--tracking-hero);
+  letter-spacing: var(--page-hero-tracking);
 
   @include mq(sm) {
     --page-hero-size: var(--text-hero);
@@ -26,6 +27,19 @@
     @include mq(sm) {
       --page-hero-size: var(--text-hero-project);
       --page-hero-leading: 0.92;
+    }
+  }
+
+  &--legal { --page-hero-size: var(--text-hero-legal); }
+
+  // "404." Fixed 150px on phones, then the error scale.
+  &--error {
+    --page-hero-size: var(--text-hero-error-sm);
+    --page-hero-leading: 0.86;
+    --page-hero-tracking: var(--tracking-error);
+
+    @include mq(sm) {
+      --page-hero-size: var(--text-hero-error);
     }
   }
 

@@ -2,6 +2,7 @@
 
 // Page-Strip: index, note and status line at the top of every inner page.
 // --nav: project detail version, with a breadcrumb and a back link instead of the status.
+// --compact: hides the note on phones (project detail, Legal).
 .jstn-page-strip {
   --page-strip-line: var(--color-line);
   --page-strip-padding-y: 14px;
@@ -37,12 +38,24 @@
     gap: 8px;
   }
 
-  // The project count only fits from sm up.
-  &--nav &__item {
+  // --compact: the note only shows from sm up.
+  &--compact &__item {
     display: none;
 
     @include mq(sm) {
       display: block;
+    }
+  }
+
+  &__end {
+    overflow-wrap: anywhere;
+
+    &--from-sm {
+      display: none;
+
+      @include mq(sm) {
+        display: block;
+      }
     }
   }
 

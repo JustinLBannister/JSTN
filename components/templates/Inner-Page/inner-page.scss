@@ -17,6 +17,15 @@
     }
   }
 
+  // Legal and 404: sections sit closer together.
+  &--tight &__content {
+    --inner-page-gap: 40px;
+
+    @include mq(sm) {
+      --inner-page-gap: 56px;
+    }
+  }
+
   // Hero, specs, statement and action, grouped tighter than sections.
   &__intro {
     --inner-page-intro-gap: 28px;
@@ -27,6 +36,14 @@
 
     @include mq(sm) {
       --inner-page-intro-gap: 40px;
+    }
+
+    &--snug {
+      --inner-page-intro-gap: 24px;
+
+      @include mq(sm) {
+        --inner-page-intro-gap: 32px;
+      }
     }
 
     &--tight {
@@ -42,6 +59,7 @@
   &__action {
     display: flex;
     flex-direction: column;
+    gap: 12px;
 
     @include mq(sm) {
       flex-direction: row;

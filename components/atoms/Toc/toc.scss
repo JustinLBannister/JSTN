@@ -1,0 +1,37 @@
+@use "abstracts" as *;
+
+// Toc: numbered jump links, one per row between hairlines.
+.jstn-toc {
+  --toc-line: var(--color-line);
+  --toc-fg: var(--color-fg);
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    border-bottom: var(--hairline) solid var(--toc-line);
+    list-style: none;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    @include tap-target;
+    border-top: var(--hairline) solid var(--toc-line);
+    color: var(--toc-fg);
+    font-size: var(--text-body);
+    text-decoration: none;
+    @include motion(color var(--dur-fast) ease);
+
+    @include hover-focus {
+      --toc-fg: var(--color-muted);
+    }
+  }
+
+  &__index {
+    color: var(--color-muted);
+    @include label;
+  }
+}

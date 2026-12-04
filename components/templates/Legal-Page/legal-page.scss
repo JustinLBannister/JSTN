@@ -1,0 +1,32 @@
+@use "abstracts" as *;
+
+// Legal-Page: Toc above the sections on phones; beside them from md.
+.jstn-legal-page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  @include mq(md) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px 72px;
+  }
+
+  &__toc {
+    @include mq(md) {
+      flex: 1 1 280px;
+      max-width: 360px;
+    }
+  }
+
+  &__sections {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include mq(md) {
+      flex: 999 1 480px;
+      min-width: 0;
+    }
+  }
+}
